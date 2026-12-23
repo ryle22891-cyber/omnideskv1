@@ -381,8 +381,10 @@
 
                     <div class="flex flex-col sm:flex-row items-center gap-5">
                         <div class="relative group p-1.5 bg-white rounded-2xl border border-slate-700 shrink-0">
+                            <!-- Directly references your uploaded image at assets/maribank-qr-150.png, with root fallback -->
                             <img
                                 src="assets/maribank-qr-150.png"
+                                onerror="this.onerror=null; this.src='maribank-qr-150.png';"
                                 alt="MariBank InstaPay QR code for OmniDesk Pro PHP 150.00 subscription"
                                 class="w-36 h-36 object-contain rounded-xl"
                             >
