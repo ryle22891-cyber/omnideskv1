@@ -23,14 +23,19 @@
                     <i class="fa-solid fa-desktop text-lg"></i>
                 </div>
                 <div>
-                    <h1 class="text-xl font-bold tracking-tight text-slate-900">OmniDesk</h1>
+                    <h1 class="text-xl font-bold tracking-tight text-slate-900 flex items-center gap-2">
+                        OmniDesk 
+                        <span id="pro-badge" class="hidden text-[10px] bg-gradient-to-r from-amber-500 to-orange-600 text-white font-extrabold px-2 py-0.5 rounded-full tracking-wider uppercase animate-pulse">
+                            <i class="fa-solid fa-gem mr-0.5"></i>Pro Plan
+                        </span>
+                    </h1>
                     <p class="text-xs text-slate-500 font-medium">Universal Workspace with Integrated Meeting Rooms</p>
                 </div>
             </div>
             
-            <!-- Quick Session Toggle -->
-            <div class="flex items-center gap-4">
-                <div class="flex items-center bg-slate-100 p-1 rounded-lg text-sm border border-slate-200">
+            <!-- Quick Session Toggle & Subscription Button -->
+            <div class="flex items-center gap-3 sm:gap-4">
+                <div class="hidden sm:flex items-center bg-slate-100 p-1 rounded-lg text-sm border border-slate-200">
                     <button id="mode-school-btn" onclick="setPreset('school')" class="px-3 py-1.5 rounded-md font-medium text-indigo-700 bg-white shadow-sm transition-all">
                         <i class="fa-solid fa-graduation-cap mr-1.5"></i>School Mode
                     </button>
@@ -39,9 +44,15 @@
                     </button>
                 </div>
 
+                <!-- 💎 UPGRADE TO PRO BUTTON -->
+                <button id="upgrade-btn" onclick="openSubscriptionModal()" class="flex items-center gap-1.5 bg-gradient-to-r from-amber-500 to-orange-600 hover:from-amber-600 hover:to-orange-700 text-white px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold shadow-md shadow-amber-200/50 hover:shadow-lg transition-all">
+                    <i class="fa-solid fa-gem text-amber-100"></i>
+                    <span>Go Pro</span>
+                </button>
+
                 <button onclick="exportSession()" class="flex items-center gap-2 bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-2 rounded-lg text-sm font-semibold shadow-sm transition-all">
                     <i class="fa-solid fa-download"></i>
-                    <span>Export Summary</span>
+                    <span class="hidden sm:inline">Export Summary</span>
                 </button>
             </div>
         </div>
@@ -127,7 +138,7 @@
         <!-- CENTER & RIGHT: Meeting Rooms, Task Board & Instant Notes & Links (8 cols) -->
         <div class="lg:col-span-8 flex flex-col gap-6">
             
-            <!-- NEW: VIRTUAL MEETING & VIDEO CALL ROOMS -->
+            <!-- VIRTUAL MEETING & VIDEO CALL ROOMS -->
             <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex flex-col gap-4">
                 <div class="flex items-center justify-between">
                     <div class="flex items-center gap-2">
@@ -228,6 +239,64 @@
 
     </main>
 
+    <!-- SUBSCRIPTION MODAL -->
+    <div id="sub-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center hidden p-4">
+        <div class="bg-white w-full max-w-lg rounded-3xl shadow-2xl overflow-hidden border border-slate-100 flex flex-col relative animate-fade-in">
+            
+            <!-- Close button -->
+            <button onclick="closeSubscriptionModal()" class="absolute top-4 right-4 text-slate-400 hover:text-slate-600 w-8 h-8 flex items-center justify-center rounded-full bg-slate-50 hover:bg-slate-100 transition-all">
+                <i class="fa-solid fa-xmark text-lg"></i>
+            </button>
+
+            <!-- Header -->
+            <div class="p-6 text-center bg-gradient-to-br from-indigo-900 via-indigo-950 to-slate-900 text-white relative">
+                <div class="w-14 h-14 bg-gradient-to-r from-amber-400 to-orange-500 rounded-2xl flex items-center justify-center shadow-lg mx-auto mb-3">
+                    <i class="fa-solid fa-gem text-white text-2xl animate-bounce"></i>
+                </div>
+                <h3 class="text-2xl font-extrabold tracking-tight">Upgrade to OmniDesk Pro</h3>
+                <p class="text-xs text-indigo-200 mt-1">Unlock premium tools for educators, students, and teams worldwide</p>
+                <div class="mt-2.5 inline-block bg-amber-500/20 border border-amber-400/30 text-amber-300 text-[11px] font-bold px-2.5 py-0.5 rounded-full uppercase tracking-wider">
+                    <i class="fa-solid fa-globe mr-1"></i>Affordable Worldwide Pricing
+                </div>
+            </div>
+
+            <!-- Price & PPP Tag -->
+            <div class="p-6 border-b border-slate-100 text-center bg-slate-50">
+                <div class="flex items-baseline justify-center gap-1">
+                    <span class="text-4xl font-extrabold text-slate-900">$2.99</span>
+                    <span class="text-slate-500 text-sm font-medium">/ month</span>
+                </div>
+                <p class="text-xs text-emerald-600 font-semibold mt-1">
+                    <i class="fa-solid fa-circle-check mr-1"></i>Local price matching: ~ $1.49 depending on your country
+                </p>
+            </div>
+
+            <!-- Features List -->
+            <div class="p-6 space-y-3">
+                <h4 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">Pro Features Include:</h4>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm text-slate-700">
+                    <div class="flex gap-2 items-start"><i class="fa-solid fa-circle-check text-indigo-600 mt-0.5"></i> <span>Unlimited Timelines & Segments</span></div>
+                    <div class="flex gap-2 items-start"><i class="fa-solid fa-circle-check text-indigo-600 mt-0.5"></i> <span>Unlimited Linked Meeting Rooms</span></div>
+                    <div class="flex gap-2 items-start"><i class="fa-solid fa-circle-check text-indigo-600 mt-0.5"></i> <span>Custom Music & Sounds</span></div>
+                    <div class="flex gap-2 items-start"><i class="fa-solid fa-circle-check text-indigo-600 mt-0.5"></i> <span>Unlimited Student/Speaker Roster</span></div>
+                    <div class="flex gap-2 items-start"><i class="fa-solid fa-circle-check text-indigo-600 mt-0.5"></i> <span>Export Custom PDF & CSV reports</span></div>
+                    <div class="flex gap-2 items-start"><i class="fa-solid fa-circle-check text-indigo-600 mt-0.5"></i> <span>Priority Server & Future Updates</span></div>
+                </div>
+            </div>
+
+            <!-- Payment Action -->
+            <div class="p-6 pt-0 flex flex-col gap-2.5">
+                <!-- Replace 'YOUR_STRIPE_PAYMENT_LINK_HERE' with your real Stripe / Gumroad link when ready -->
+                <button onclick="simulateSubscription()" class="w-full bg-gradient-to-r from-amber-500 to-orange-600 hover:from-amber-600 hover:to-orange-700 text-white py-3 rounded-2xl font-bold shadow-md shadow-amber-200/60 flex items-center justify-center gap-2 transition-all">
+                    <span>Subscribe Now — $2.99/mo</span>
+                </button>
+                <div class="text-center text-[11px] text-slate-400">
+                    <i class="fa-solid fa-shield-halved mr-1"></i>Secure checkout handled via Stripe / PayPal. Cancel anytime.
+                </div>
+            </div>
+        </div>
+    </div>
+
     <!-- FOOTER -->
     <footer class="bg-white border-t border-slate-200 mt-auto py-4">
         <div class="max-w-7xl mx-auto px-4 text-center text-xs text-slate-400 flex flex-col sm:flex-row items-center justify-between gap-2">
@@ -302,10 +371,11 @@
         let tasks = [];
         let resources = [];
         let meetings = [];
+        let isProUser = false;
 
         // Initialization
         window.onload = function() {
-            const savedData = localStorage.getItem('omnidesk_data_v2');
+            const savedData = localStorage.getItem('omnidesk_data_v3');
             if (savedData) {
                 const data = JSON.parse(savedData);
                 currentPreset = data.currentPreset || 'school';
@@ -313,9 +383,11 @@
                 tasks = data.tasks || [];
                 resources = data.resources || [];
                 meetings = data.meetings || [];
+                isProUser = !!data.isProUser;
                 document.getElementById('session-notes').value = data.notes || "";
                 document.getElementById('roster-input').value = data.roster || "";
                 updateModeButtons();
+                updateProUI();
             } else {
                 setPreset('school');
             }
@@ -358,6 +430,35 @@
                 officeBtn.className = "px-3 py-1.5 rounded-md font-medium text-indigo-700 bg-white shadow-sm transition-all";
                 schoolBtn.className = "px-3 py-1.5 rounded-md font-medium text-slate-600 hover:text-slate-900 transition-all";
                 pickerTitle.innerText = "Speaker Picker";
+            }
+        }
+
+        // Subscription Modal Functions
+        function openSubscriptionModal() {
+            document.getElementById('sub-modal').classList.remove('hidden');
+        }
+
+        function closeSubscriptionModal() {
+            document.getElementById('sub-modal').classList.add('hidden');
+        }
+
+        function simulateSubscription() {
+            // Simulated payment unlock
+            isProUser = true;
+            updateProUI();
+            saveState();
+            closeSubscriptionModal();
+            alert("🎉 Thank you! Your account has been upgraded to OmniDesk Pro!");
+        }
+
+        function updateProUI() {
+            const badge = document.getElementById('pro-badge');
+            const btn = document.getElementById('upgrade-btn');
+            if (isProUser) {
+                badge.classList.remove('hidden');
+                btn.innerHTML = `<i class="fa-solid fa-gem text-amber-200"></i><span>Pro Active</span>`;
+                btn.className = "flex items-center gap-1.5 bg-emerald-600 text-white px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold shadow-md transition-all cursor-default";
+                btn.onclick = null;
             }
         }
 
@@ -715,10 +816,11 @@
                 tasks,
                 resources,
                 meetings,
+                isProUser,
                 notes: document.getElementById('session-notes').value,
                 roster: document.getElementById('roster-input').value
             };
-            localStorage.setItem('omnidesk_data_v2', JSON.stringify(data));
+            localStorage.setItem('omnidesk_data_v3', JSON.stringify(data));
         }
 
         // Summary Export as Text File
