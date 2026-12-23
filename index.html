@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>OmniDesk — Universal Classroom & Meeting Workspace</title>
+    <title>OmniDesk — Universal Classroom &amp; Meeting Workspace</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- FontAwesome Icons -->
@@ -12,12 +12,12 @@
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
     <!-- Canvas Confetti -->
     <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
-    
+
     <style>
         body {
             font-family: 'Plus Jakarta Sans', sans-serif;
             background-color: #0b0f19;
-            background-image: 
+            background-image:
                 radial-gradient(at 0% 0%, rgba(99, 102, 241, 0.12) 0px, transparent 50%),
                 radial-gradient(at 100% 0%, rgba(217, 70, 239, 0.1) 0px, transparent 50%),
                 radial-gradient(at 50% 100%, rgba(16, 185, 129, 0.05) 0px, transparent 50%);
@@ -38,8 +38,8 @@
     <!-- TOP ANNOUNCEMENT BANNER -->
     <div class="bg-gradient-to-r from-indigo-900 via-purple-900 to-indigo-900 text-center py-2 px-4 text-xs font-semibold tracking-wide border-b border-indigo-500/20 flex items-center justify-center gap-2 flex-wrap">
         <span class="bg-indigo-500 text-white text-[10px] font-bold px-2 py-0.5 rounded-full uppercase tracking-wider animate-pulse">New</span>
-        <span>🚀 OmniDesk 2.0: Now featuring interactive sounds, live sessions, and integrated video hubs!</span>
-        <a href="#sub-modal" onclick="openSubscriptionModal()" class="underline text-amber-300 hover:text-amber-200 ml-1">Unlock Pro 💎</a>
+        <span>OmniDesk 2.0: Interactive sounds, live sessions, and integrated video hubs.</span>
+        <button type="button" onclick="openSubscriptionModal()" class="underline text-amber-300 hover:text-amber-200 ml-1 cursor-pointer">Unlock Pro</button>
     </div>
 
     <!-- MAIN HEADER -->
@@ -63,38 +63,41 @@
                         </span>
                         <span class="text-[10px] bg-indigo-500/10 border border-indigo-500/30 text-indigo-300 font-semibold px-2 py-0.5 rounded-full">v2.0</span>
                     </div>
-                    <p class="text-xs text-slate-400 font-medium">Universal Classroom & Team Meeting Hub</p>
+                    <p class="text-xs text-slate-400 font-medium">Universal Classroom &amp; Team Meeting Hub</p>
                 </div>
             </div>
-            
+
             <!-- Center Stats & Preset Toggle -->
             <div class="hidden lg:flex items-center gap-6">
-                <!-- Live Clock -->
                 <div class="flex items-center gap-2 bg-slate-950/60 border border-slate-800 px-3.5 py-1.5 rounded-xl text-xs font-medium text-slate-300">
                     <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
                     <i class="fa-regular fa-clock text-slate-400"></i>
                     <span id="live-clock" class="code-font">12:00:00 PM</span>
                 </div>
 
-                <!-- Mode Presets -->
                 <div class="flex items-center bg-slate-950/80 p-1.5 rounded-xl border border-slate-800">
-                    <button id="mode-school-btn" onclick="setPreset('school')" class="flex items-center gap-2 px-4 py-1.5 rounded-lg text-xs font-bold transition-all bg-indigo-600 text-white shadow-md shadow-indigo-600/20">
+                    <button id="mode-school-btn" type="button" onclick="setPreset('school')" class="flex items-center gap-2 px-4 py-1.5 rounded-lg text-xs font-bold transition-all bg-indigo-600 text-white shadow-md shadow-indigo-600/20 cursor-pointer">
                         <i class="fa-solid fa-graduation-cap"></i>School Mode
                     </button>
-                    <button id="mode-office-btn" onclick="setPreset('office')" class="flex items-center gap-2 px-4 py-1.5 rounded-lg text-xs font-bold transition-all text-slate-400 hover:text-slate-100">
+                    <button id="mode-office-btn" type="button" onclick="setPreset('office')" class="flex items-center gap-2 px-4 py-1.5 rounded-lg text-xs font-bold transition-all text-slate-400 hover:text-slate-100 cursor-pointer">
                         <i class="fa-solid fa-briefcase"></i>Office Mode
                     </button>
                 </div>
             </div>
 
             <!-- Action Buttons -->
-            <div class="flex items-center gap-3">
-                <button onclick="openSubscriptionModal()" id="upgrade-btn" class="relative group flex items-center gap-2 bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-600 hover:to-orange-600 text-slate-950 px-4 py-2.5 rounded-xl text-xs font-bold shadow-lg shadow-amber-500/10 hover:shadow-amber-500/20 transition-all">
+            <div class="flex items-center gap-2.5">
+                <button type="button" onclick="openAuthModal()" id="auth-btn" class="flex items-center gap-2 bg-slate-900 hover:bg-slate-800 text-slate-100 px-3.5 py-2.5 rounded-xl text-xs font-semibold border border-slate-700 transition-all cursor-pointer">
+                    <i class="fa-solid fa-user-plus text-indigo-400"></i>
+                    <span id="auth-btn-label">Sign Up</span>
+                </button>
+
+                <button type="button" onclick="openSubscriptionModal()" id="upgrade-btn" class="relative group flex items-center gap-2 bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-600 hover:to-orange-600 text-slate-950 px-4 py-2.5 rounded-xl text-xs font-bold shadow-lg shadow-amber-500/10 hover:shadow-amber-500/20 transition-all cursor-pointer">
                     <i class="fa-solid fa-gem text-amber-950"></i>
                     <span>Go Pro</span>
                 </button>
 
-                <button onclick="exportSession()" class="hidden sm:flex items-center gap-2 bg-slate-800 hover:bg-slate-700 text-slate-100 px-4 py-2.5 rounded-xl text-xs font-semibold border border-slate-700 transition-all">
+                <button type="button" onclick="exportSession()" class="hidden sm:flex items-center gap-2 bg-slate-800 hover:bg-slate-700 text-slate-100 px-4 py-2.5 rounded-xl text-xs font-semibold border border-slate-700 transition-all cursor-pointer">
                     <i class="fa-solid fa-file-export text-indigo-400"></i>
                     <span>Export Summary</span>
                 </button>
@@ -102,25 +105,25 @@
         </div>
     </header>
 
-    <!-- PRODUCT HUNT & SOCIAL BANNER FOR AUTHENTICITY -->
+    <!-- STATUS BANNER -->
     <div class="max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 pt-6">
         <div class="glass-card rounded-2xl p-4 flex flex-col md:flex-row items-center justify-between gap-4 border border-indigo-500/10">
             <div class="flex items-center gap-3 text-center md:text-left">
-                <div class="text-2xl">⚡</div>
+                <div class="text-2xl">&#9889;</div>
                 <div>
-                    <h3 class="text-sm font-bold text-slate-100">Feature Ready & Live</h3>
+                    <h3 class="text-sm font-bold text-slate-100">Feature Ready &amp; Live</h3>
                     <p class="text-xs text-slate-400">Use preset environments, control sound effects, and host multi-channel meetings instantly.</p>
                 </div>
             </div>
             <div class="flex items-center gap-3 flex-wrap">
                 <div class="text-[11px] font-bold uppercase tracking-wider text-indigo-400 bg-indigo-500/10 px-2.5 py-1 rounded-full border border-indigo-500/20">
-                    <i class="fa-solid fa-award mr-1"></i> Featured Product
+                    <i class="fa-solid fa-award mr-1"></i>Featured Product
                 </div>
                 <div class="text-[11px] font-bold uppercase tracking-wider text-emerald-400 bg-emerald-500/10 px-2.5 py-1 rounded-full border border-emerald-500/20">
-                    <i class="fa-solid fa-shield mr-1"></i> Data Private (Local)
+                    <i class="fa-solid fa-shield mr-1"></i>Data Private (Local)
                 </div>
                 <div class="text-[11px] font-bold uppercase tracking-wider text-amber-400 bg-amber-500/10 px-2.5 py-1 rounded-full border border-amber-500/20">
-                    <i class="fa-solid fa-globe mr-1"></i> Global Ready
+                    <i class="fa-solid fa-globe mr-1"></i>Global Ready
                 </div>
             </div>
         </div>
@@ -128,13 +131,11 @@
 
     <!-- MAIN DASHBOARD CONTENT -->
     <main class="flex-1 max-w-7xl w-full mx-auto p-4 sm:p-6 lg:p-8 grid grid-cols-1 lg:grid-cols-12 gap-6">
-        
-        <!-- LEFT COLUMN: Timer, Soundboard, Picker (4 cols) -->
+
+        <!-- LEFT COLUMN -->
         <div class="lg:col-span-4 flex flex-col gap-6">
-            
             <!-- SESSION TIMER -->
             <div class="glass-card p-5 rounded-2xl flex flex-col gap-4 relative overflow-hidden">
-                <div class="absolute top-0 right-0 w-24 h-24 bg-indigo-600/10 blur-2xl rounded-full"></div>
                 <div class="flex items-center justify-between">
                     <h2 class="font-bold text-slate-100 flex items-center gap-2 text-sm">
                         <i class="fa-solid fa-hourglass-half text-indigo-400 animate-pulse"></i>
@@ -145,38 +146,30 @@
                     </span>
                 </div>
 
-                <!-- Big Timer Display -->
-                <div class="bg-slate-950/80 rounded-2xl p-5 text-center border border-slate-800/80 relative overflow-hidden">
-                    <div id="timer-display" class="text-5xl font-black tracking-wider text-white code-font tabular-nums drop-shadow-[0_0_15px_rgba(99,102,241,0.3)]">25:00</div>
+                <div class="bg-slate-950/80 rounded-2xl p-5 text-center border border-slate-800/80">
+                    <div id="timer-display" class="text-5xl font-black tracking-wider text-white code-font tabular-nums">25:00</div>
                     <div id="timer-label" class="text-xs text-indigo-300 mt-2 font-semibold">Segment: Presentation / Lecture</div>
-                    
+
                     <div class="flex justify-center gap-2.5 mt-5">
-                        <button onclick="toggleTimer()" id="play-pause-btn" class="bg-indigo-600 hover:bg-indigo-500 text-white w-11 h-11 rounded-xl flex items-center justify-center shadow-lg shadow-indigo-600/30 transition-all transform hover:scale-105">
+                        <button type="button" onclick="toggleTimer()" id="play-pause-btn" class="bg-indigo-600 hover:bg-indigo-500 text-white w-11 h-11 rounded-xl flex items-center justify-center shadow-lg shadow-indigo-600/30 transition-all cursor-pointer">
                             <i id="play-icon" class="fa-solid fa-play text-base"></i>
                         </button>
-                        <button onclick="resetTimer()" class="bg-slate-900 hover:bg-slate-800 text-slate-300 border border-slate-800 w-11 h-11 rounded-xl flex items-center justify-center transition-all transform hover:scale-105" title="Reset Timer">
+                        <button type="button" onclick="resetTimer()" class="bg-slate-900 hover:bg-slate-800 text-slate-300 border border-slate-800 w-11 h-11 rounded-xl flex items-center justify-center transition-all cursor-pointer" title="Reset Timer">
                             <i class="fa-solid fa-rotate-right text-sm"></i>
                         </button>
-                        <button onclick="adjustTimer(60)" class="bg-slate-900 hover:bg-slate-800 text-slate-300 border border-slate-800 px-3 h-11 rounded-xl text-xs font-bold transition-all" title="Add 1 Minute">
-                            +1m
-                        </button>
-                        <button onclick="adjustTimer(-60)" class="bg-slate-900 hover:bg-slate-800 text-slate-300 border border-slate-800 px-3 h-11 rounded-xl text-xs font-bold transition-all" title="Subtract 1 Minute">
-                            -1m
-                        </button>
+                        <button type="button" onclick="adjustTimer(60)" class="bg-slate-900 hover:bg-slate-800 text-slate-300 border border-slate-800 px-3 h-11 rounded-xl text-xs font-bold transition-all cursor-pointer">+1m</button>
+                        <button type="button" onclick="adjustTimer(-60)" class="bg-slate-900 hover:bg-slate-800 text-slate-300 border border-slate-800 px-3 h-11 rounded-xl text-xs font-bold transition-all cursor-pointer">-1m</button>
                     </div>
                 </div>
 
-                <!-- Interactive Timeline Segments -->
                 <div>
                     <div class="flex items-center justify-between mb-2.5">
                         <label class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Session Timeline</label>
-                        <button onclick="addAgendaItem()" class="text-xs text-indigo-400 hover:text-indigo-300 font-bold flex items-center gap-1">
-                            <i class="fa-solid fa-plus"></i> Add Segment
+                        <button type="button" onclick="addAgendaItem()" class="text-xs text-indigo-400 hover:text-indigo-300 font-bold flex items-center gap-1 cursor-pointer">
+                            <i class="fa-solid fa-plus"></i>Add Segment
                         </button>
                     </div>
-                    <div id="agenda-list" class="space-y-2 max-h-52 overflow-y-auto pr-1">
-                        <!-- Agenda items dynamically inserted -->
-                    </div>
+                    <div id="agenda-list" class="space-y-2 max-h-52 overflow-y-auto pr-1"></div>
                 </div>
             </div>
 
@@ -190,24 +183,23 @@
                     <span class="text-[10px] text-slate-400 font-semibold">Interactive Chimes</span>
                 </div>
                 <div class="grid grid-cols-3 gap-2">
-                    <button onclick="playSound('bell')" class="bg-slate-950 hover:bg-indigo-950 border border-slate-800 hover:border-indigo-500/30 p-2.5 rounded-xl text-center transition-all">
-                        <div class="text-lg">🔔</div>
+                    <button type="button" onclick="playSound('bell')" class="bg-slate-950 hover:bg-indigo-950 border border-slate-800 hover:border-indigo-500/30 p-2.5 rounded-xl text-center transition-all cursor-pointer">
+                        <div class="text-lg">&#128276;</div>
                         <div class="text-[10px] font-bold text-slate-300 mt-1">Bell</div>
                     </button>
-                    <button onclick="playSound('chime')" class="bg-slate-950 hover:bg-indigo-950 border border-slate-800 hover:border-indigo-500/30 p-2.5 rounded-xl text-center transition-all">
-                        <div class="text-lg">✨</div>
+                    <button type="button" onclick="playSound('chime')" class="bg-slate-950 hover:bg-indigo-950 border border-slate-800 hover:border-indigo-500/30 p-2.5 rounded-xl text-center transition-all cursor-pointer">
+                        <div class="text-lg">&#10024;</div>
                         <div class="text-[10px] font-bold text-slate-300 mt-1">Chime</div>
                     </button>
-                    <button onclick="playSound('buzzer')" class="bg-slate-950 hover:bg-indigo-950 border border-slate-800 hover:border-indigo-500/30 p-2.5 rounded-xl text-center transition-all">
-                        <div class="text-lg">🚨</div>
+                    <button type="button" onclick="playSound('buzzer')" class="bg-slate-950 hover:bg-indigo-950 border border-slate-800 hover:border-indigo-500/30 p-2.5 rounded-xl text-center transition-all cursor-pointer">
+                        <div class="text-lg">&#128680;</div>
                         <div class="text-[10px] font-bold text-slate-300 mt-1">Alert</div>
                     </button>
                 </div>
             </div>
 
-            <!-- RANDOM PARTICIPANT / STUDENT PICKER -->
-            <div class="glass-card p-5 rounded-2xl flex flex-col gap-4 relative overflow-hidden">
-                <div class="absolute top-0 right-0 w-24 h-24 bg-purple-600/10 blur-2xl rounded-full"></div>
+            <!-- RANDOM PICKER -->
+            <div class="glass-card p-5 rounded-2xl flex flex-col gap-4">
                 <div class="flex items-center justify-between">
                     <h2 class="font-bold text-slate-100 flex items-center gap-2 text-sm">
                         <i class="fa-solid fa-shuffle text-indigo-400"></i>
@@ -216,26 +208,25 @@
                     <span class="text-[10px] text-slate-400 font-semibold">Random Turn Drawer</span>
                 </div>
 
-                <div class="bg-gradient-to-br from-indigo-950/50 to-slate-950 rounded-2xl p-5 text-center border border-indigo-500/10 relative overflow-hidden">
+                <div class="bg-gradient-to-br from-indigo-950/50 to-slate-950 rounded-2xl p-5 text-center border border-indigo-500/10">
                     <div id="picked-name" class="text-lg font-bold text-white min-h-[3rem] flex items-center justify-center">
                         <span class="text-slate-400 text-sm">Ready to draw name...</span>
                     </div>
-                    <button onclick="pickRandom()" class="mt-3 w-full bg-gradient-to-r from-indigo-600 to-indigo-500 hover:from-indigo-500 hover:to-indigo-400 text-white py-2.5 rounded-xl font-bold text-xs tracking-wider uppercase shadow-md shadow-indigo-600/20 transition-all transform hover:scale-[1.02]">
+                    <button type="button" onclick="pickRandom()" class="mt-3 w-full bg-gradient-to-r from-indigo-600 to-indigo-500 hover:from-indigo-500 hover:to-indigo-400 text-white py-2.5 rounded-xl font-bold text-xs tracking-wider uppercase shadow-md shadow-indigo-600/20 transition-all cursor-pointer">
                         <i class="fa-solid fa-dice mr-1.5"></i>Draw Random Name
                     </button>
                 </div>
 
                 <div>
                     <label class="block text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1.5">Roster (Comma separated)</label>
-                    <textarea id="roster-input" rows="2" class="w-full text-xs bg-slate-950 border border-slate-800 rounded-xl p-2.5 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none text-slate-200 resize-none leading-relaxed" placeholder="Alex, Ben, Clara, Daniel, Emily..."></textarea>
+                    <textarea id="roster-input" rows="2" oninput="saveState()" class="w-full text-xs bg-slate-950 border border-slate-800 rounded-xl p-2.5 focus:ring-2 focus:ring-indigo-500 outline-none text-slate-200 resize-none leading-relaxed" placeholder="Alex, Ben, Clara, Daniel, Emily..."></textarea>
                 </div>
             </div>
         </div>
 
-        <!-- CENTER & RIGHT: Meetings, Task Board, Notes & Links (8 cols) -->
+        <!-- RIGHT COLUMN -->
         <div class="lg:col-span-8 flex flex-col gap-6">
-            
-            <!-- VIRTUAL MEETING & VIDEO CALL ROOMS -->
+            <!-- MEETING ROOMS -->
             <div class="glass-card p-5 rounded-2xl flex flex-col gap-4">
                 <div class="flex items-center justify-between flex-wrap gap-2">
                     <div class="flex items-center gap-3">
@@ -243,21 +234,18 @@
                             <i class="fa-solid fa-video text-base"></i>
                         </div>
                         <div>
-                            <h2 class="font-bold text-slate-100 text-sm">Meeting Rooms & Video Calls</h2>
+                            <h2 class="font-bold text-slate-100 text-sm">Meeting Rooms &amp; Video Calls</h2>
                             <p class="text-xs text-slate-400">Launch Zoom, Google Meet, Teams, or custom rooms with one click</p>
                         </div>
                     </div>
-                    <button onclick="addMeetingPrompt()" class="bg-indigo-600 hover:bg-indigo-500 text-white px-4 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5 transition-all shadow-md shadow-indigo-600/10">
-                        <i class="fa-solid fa-plus"></i> Link Meeting
+                    <button type="button" onclick="addMeetingPrompt()" class="bg-indigo-600 hover:bg-indigo-500 text-white px-4 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5 transition-all cursor-pointer">
+                        <i class="fa-solid fa-plus"></i>Link Meeting
                     </button>
                 </div>
-
-                <div id="meetings-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
-                    <!-- Meeting cards injected here -->
-                </div>
+                <div id="meetings-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3"></div>
             </div>
 
-            <!-- TASK / ACTION ITEMS BOARD -->
+            <!-- ACTION BOARD -->
             <div class="glass-card p-5 rounded-2xl flex flex-col gap-4">
                 <div class="flex items-center justify-between flex-wrap gap-3">
                     <h2 class="font-bold text-slate-100 flex items-center gap-2 text-sm">
@@ -265,42 +253,33 @@
                         Action Board / Kanban Tasks
                     </h2>
                     <div class="flex gap-2 w-full sm:w-auto">
-                        <input id="new-task-input" type="text" placeholder="Add action item..." class="text-xs bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none w-full sm:w-60 text-slate-100">
-                        <button onclick="addTask()" class="bg-indigo-600 hover:bg-indigo-500 text-white px-3.5 py-2 rounded-xl text-xs font-bold transition-all">
+                        <input id="new-task-input" type="text" placeholder="Add action item..." class="text-xs bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2 focus:ring-2 focus:ring-indigo-500 outline-none w-full sm:w-60 text-slate-100">
+                        <button type="button" onclick="addTask()" class="bg-indigo-600 hover:bg-indigo-500 text-white px-3.5 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer">
                             <i class="fa-solid fa-plus"></i>
                         </button>
                     </div>
                 </div>
 
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
-                    <!-- Column 1: Pending -->
                     <div class="bg-slate-950/60 p-3 rounded-xl border border-slate-800/80">
                         <div class="flex items-center justify-between mb-3 pb-2 border-b border-slate-800/60">
-                            <span class="text-xs font-bold uppercase tracking-wider text-slate-400 flex items-center gap-1.5">
-                                <span class="w-1.5 h-1.5 rounded-full bg-slate-400"></span>To Do
-                            </span>
+                            <span class="text-xs font-bold uppercase tracking-wider text-slate-400">To Do</span>
                             <span id="todo-count" class="text-xs bg-slate-800 text-slate-300 px-2 py-0.5 rounded-full font-bold">0</span>
                         </div>
                         <div id="col-todo" class="space-y-2 min-h-[150px]"></div>
                     </div>
 
-                    <!-- Column 2: In Progress -->
                     <div class="bg-amber-950/10 p-3 rounded-xl border border-amber-500/10">
                         <div class="flex items-center justify-between mb-3 pb-2 border-b border-amber-500/10">
-                            <span class="text-xs font-bold uppercase tracking-wider text-amber-400 flex items-center gap-1.5">
-                                <span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>In Progress
-                            </span>
+                            <span class="text-xs font-bold uppercase tracking-wider text-amber-400">In Progress</span>
                             <span id="progress-count" class="text-xs bg-amber-500/20 text-amber-300 px-2 py-0.5 rounded-full font-bold">0</span>
                         </div>
                         <div id="col-progress" class="space-y-2 min-h-[150px]"></div>
                     </div>
 
-                    <!-- Column 3: Completed -->
                     <div class="bg-emerald-950/10 p-3 rounded-xl border border-emerald-500/10">
                         <div class="flex items-center justify-between mb-3 pb-2 border-b border-emerald-500/10">
-                            <span class="text-xs font-bold uppercase tracking-wider text-emerald-400 flex items-center gap-1.5">
-                                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>Completed
-                            </span>
+                            <span class="text-xs font-bold uppercase tracking-wider text-emerald-400">Completed</span>
                             <span id="completed-count" class="text-xs bg-emerald-500/20 text-emerald-300 px-2 py-0.5 rounded-full font-bold">0</span>
                         </div>
                         <div id="col-completed" class="space-y-2 min-h-[150px]"></div>
@@ -308,102 +287,129 @@
                 </div>
             </div>
 
-            <!-- NOTES & RESOURCE LINKS ROW -->
+            <!-- NOTES & LINKS -->
             <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                
-                <!-- INSTANT SCRATCHPAD / NOTES -->
                 <div class="glass-card p-5 rounded-2xl flex flex-col gap-3">
                     <div class="flex items-center justify-between">
                         <h2 class="font-bold text-slate-100 flex items-center gap-2 text-sm">
                             <i class="fa-solid fa-pen-to-square text-indigo-400"></i>
-                            Session Notes & Minutes
+                            Session Notes &amp; Minutes
                         </h2>
                         <span class="text-[10px] text-emerald-400 font-semibold" id="autosave-indicator">
                             <i class="fa-solid fa-cloud-arrow-up mr-1"></i>Saved locally
                         </span>
                     </div>
-                    <textarea id="session-notes" oninput="saveNotes()" class="flex-1 w-full min-h-[220px] text-xs bg-slate-950 border border-slate-800 rounded-xl p-3.5 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none resize-none leading-relaxed text-slate-200" placeholder="Type key decisions, lesson notes, student questions, or meeting minutes here..."></textarea>
+                    <textarea id="session-notes" oninput="saveNotes()" class="flex-1 w-full min-h-[220px] text-xs bg-slate-950 border border-slate-800 rounded-xl p-3.5 focus:ring-2 focus:ring-indigo-500 outline-none resize-none leading-relaxed text-slate-200" placeholder="Type key decisions, lesson notes, or meeting minutes..."></textarea>
                 </div>
 
-                <!-- QUICK RESOURCES & LINKS -->
                 <div class="glass-card p-5 rounded-2xl flex flex-col gap-3">
                     <div class="flex items-center justify-between">
                         <h2 class="font-bold text-slate-100 flex items-center gap-2 text-sm">
                             <i class="fa-solid fa-link text-indigo-400"></i>
-                            Quick Links & Materials
+                            Quick Links &amp; Materials
                         </h2>
-                        <button onclick="addResourcePrompt()" class="text-xs text-indigo-400 hover:text-indigo-300 font-bold flex items-center gap-1">
-                            <i class="fa-solid fa-plus"></i> Add Link
+                        <button type="button" onclick="addResourcePrompt()" class="text-xs text-indigo-400 hover:text-indigo-300 font-bold flex items-center gap-1 cursor-pointer">
+                            <i class="fa-solid fa-plus"></i>Add Link
                         </button>
                     </div>
-
-                    <div id="resources-list" class="space-y-2.5 flex-1 min-h-[220px] overflow-y-auto">
-                        <!-- Resource items -->
-                    </div>
+                    <div id="resources-list" class="space-y-2.5 flex-1 min-h-[220px] overflow-y-auto"></div>
                 </div>
-
             </div>
-
         </div>
-
     </main>
+
+    <!-- SIGN UP / PROFILE MODAL -->
+    <div id="auth-modal" class="fixed inset-0 bg-slate-950/80 backdrop-blur-md z-50 flex items-center justify-center hidden p-4">
+        <div class="bg-slate-900 w-full max-w-md rounded-3xl shadow-2xl border border-slate-800 p-6 relative">
+            <button type="button" onclick="closeAuthModal()" class="absolute top-4 right-4 text-slate-400 hover:text-slate-200 w-8 h-8 flex items-center justify-center rounded-full bg-slate-800 hover:bg-slate-700 cursor-pointer">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <h3 class="text-xl font-extrabold text-white">Create Your OmniDesk Profile</h3>
+            <p class="text-xs text-slate-400 mt-1">Saves your workspace profile locally in this browser (no backend login yet).</p>
+
+            <form onsubmit="handleSignUp(event)" class="mt-5 space-y-3 text-xs">
+                <div>
+                    <label class="block font-bold text-slate-300 mb-1">Full Name</label>
+                    <input id="auth-name" type="text" required placeholder="Alex Reyes" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2.5 text-slate-100 outline-none focus:ring-2 focus:ring-indigo-500">
+                </div>
+                <div>
+                    <label class="block font-bold text-slate-300 mb-1">Email</label>
+                    <input id="auth-email" type="email" required placeholder="alex@example.com" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2.5 text-slate-100 outline-none focus:ring-2 focus:ring-indigo-500">
+                </div>
+                <div>
+                    <label class="block font-bold text-slate-300 mb-1">Primary Mode</label>
+                    <select id="auth-role" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2.5 text-slate-100 outline-none focus:ring-2 focus:ring-indigo-500">
+                        <option value="school">Classroom / Teacher</option>
+                        <option value="office">Team / Meeting Host</option>
+                    </select>
+                </div>
+                <button type="submit" class="w-full bg-indigo-600 hover:bg-indigo-500 text-white py-3 rounded-xl font-bold transition-all cursor-pointer">
+                    Save &amp; Continue
+                </button>
+            </form>
+
+            <div id="auth-signed-in-bar" class="hidden mt-4 pt-4 border-t border-slate-800 flex items-center justify-between text-xs">
+                <span id="auth-status-text" class="text-emerald-400 font-semibold"></span>
+                <button type="button" onclick="signOutUser()" class="text-rose-400 hover:text-rose-300 font-bold cursor-pointer">Sign Out</button>
+            </div>
+        </div>
+    </div>
 
     <!-- PRO SUBSCRIPTION MODAL -->
     <div id="sub-modal" class="fixed inset-0 bg-slate-950/80 backdrop-blur-md z-50 flex items-center justify-center hidden p-4">
-        <div class="bg-slate-900 w-full max-w-lg rounded-3xl shadow-2xl overflow-hidden border border-slate-800 flex flex-col relative">
-            
-            <!-- Close button -->
-            <button onclick="closeSubscriptionModal()" class="absolute top-4 right-4 text-slate-400 hover:text-slate-200 w-8 h-8 flex items-center justify-center rounded-full bg-slate-800 hover:bg-slate-700 transition-all">
+        <div class="bg-slate-900 w-full max-w-lg max-h-[90vh] overflow-y-auto rounded-3xl shadow-2xl border border-slate-800 flex flex-col relative">
+            <button type="button" onclick="closeSubscriptionModal()" class="absolute top-4 right-4 text-slate-400 hover:text-slate-200 w-8 h-8 flex items-center justify-center rounded-full bg-slate-800 hover:bg-slate-700 cursor-pointer z-10">
                 <i class="fa-solid fa-xmark text-lg"></i>
             </button>
 
-            <!-- Header -->
-            <div class="p-6 text-center bg-gradient-to-br from-indigo-950 via-slate-950 to-indigo-950 text-white relative">
-                <div class="w-14 h-14 bg-gradient-to-r from-amber-400 to-orange-500 rounded-2xl flex items-center justify-center shadow-lg mx-auto mb-3">
-                    <i class="fa-solid fa-gem text-white text-2xl animate-bounce"></i>
-                </div>
+            <div class="p-6 text-center bg-gradient-to-br from-indigo-950 via-slate-950 to-indigo-950 text-white">
                 <h3 class="text-2xl font-extrabold tracking-tight">Upgrade to OmniDesk Pro</h3>
-                <p class="text-xs text-indigo-200 mt-1">Unlock premium tools for educators, students, and teams worldwide</p>
-                <div class="mt-2.5 inline-block bg-amber-500/20 border border-amber-400/30 text-amber-300 text-[11px] font-bold px-2.5 py-0.5 rounded-full uppercase tracking-wider">
-                    <i class="fa-solid fa-globe mr-1"></i>Affordable Worldwide Pricing
-                </div>
+                <p class="text-xs text-indigo-200 mt-1">₱150 / month — Instant InstaPay Subscription Access</p>
             </div>
 
-            <!-- Price & PPP Tag -->
-            <div class="p-6 border-b border-slate-800 text-center bg-slate-950/60">
-                <div class="flex items-baseline justify-center gap-1">
-                    <span class="text-4xl font-extrabold text-white">₱150</span>
-                    <span class="text-slate-400 text-sm font-medium">/ month (~$2.99)</span>
-                </div>
-                <p class="text-xs text-emerald-400 font-semibold mt-1">
-                    <i class="fa-solid fa-circle-check mr-1"></i>Secure checkout & instant activation
-                </p>
-            </div>
+            <div class="p-6 space-y-4 text-xs">
+                <!-- MARIBANK INSTAPAY QR BLOCK -->
+                <div class="border border-slate-800 rounded-2xl p-4 bg-slate-950/70 space-y-3.5 text-slate-300">
+                    <div class="flex items-center justify-between gap-2">
+                        <div class="flex items-center gap-2">
+                            <span class="w-2.5 h-2.5 rounded-full bg-orange-500 animate-pulse"></span>
+                            <div class="font-bold text-white text-sm">MariBank InstaPay (₱150.00)</div>
+                        </div>
+                        <span class="text-[10px] px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 font-semibold uppercase tracking-wider">Fast Transfer</span>
+                    </div>
 
-            <!-- Features List -->
-            <div class="p-6 space-y-3">
-                <h4 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">Pro Features Include:</h4>
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs text-slate-300">
-                    <div class="flex gap-2 items-start"><i class="fa-solid fa-circle-check text-indigo-400 mt-0.5"></i> <span>Unlimited Timelines & Segments</span></div>
-                    <div class="flex gap-2 items-start"><i class="fa-solid fa-circle-check text-indigo-400 mt-0.5"></i> <span>Unlimited Linked Meeting Rooms</span></div>
-                    <div class="flex gap-2 items-start"><i class="fa-solid fa-circle-check text-indigo-400 mt-0.5"></i> <span>Custom Music & Sounds</span></div>
-                    <div class="flex gap-2 items-start"><i class="fa-solid fa-circle-check text-indigo-400 mt-0.5"></i> <span>Unlimited Student/Speaker Roster</span></div>
-                    <div class="flex gap-2 items-start"><i class="fa-solid fa-circle-check text-indigo-400 mt-0.5"></i> <span>Export Custom PDF & CSV reports</span></div>
-                    <div class="flex gap-2 items-start"><i class="fa-solid fa-circle-check text-indigo-400 mt-0.5"></i> <span>Priority Updates & Custom Presets</span></div>
+                    <div class="flex flex-col sm:flex-row items-center gap-5">
+                        <div class="relative group p-1.5 bg-white rounded-2xl border border-slate-700 shrink-0">
+                            <img
+                                src="assets/maribank-qr-150.png"
+                                alt="MariBank InstaPay QR code for OmniDesk Pro PHP 150.00 subscription"
+                                class="w-36 h-36 object-contain rounded-xl"
+                            >
+                        </div>
+                        <div class="space-y-2 text-[11px] text-slate-400 leading-relaxed">
+                            <p class="flex gap-2"><span class="font-bold text-indigo-400">1.</span> Scan with GCash, Maya, or any InstaPay banking app.</p>
+                            <p class="flex gap-2"><span class="font-bold text-indigo-400">2.</span> Confirm the amount is <span class="text-white font-bold">PHP 150.00</span>.</p>
+                            <p class="flex gap-2"><span class="font-bold text-indigo-400">3.</span> Send receipt screenshot and reference number for manual activation.</p>
+                            
+                            <div class="pt-2">
+                                <a
+                                    href="mailto:omnideskv1@gmail.com?subject=OmniDesk%20Pro%20MariBank%20QR%20Payment"
+                                    class="inline-flex items-center gap-2 bg-emerald-600 hover:bg-emerald-500 text-white font-bold px-4 py-2 rounded-xl transition-all shadow-md shadow-emerald-600/20 cursor-pointer"
+                                >
+                                    <i class="fa-solid fa-paper-plane"></i>
+                                    Submit Payment Proof
+                                </a>
+                            </div>
+                        </div>
+                    </div>
                 </div>
-            </div>
 
-            <!-- Payment Action -->
-            <div class="p-6 pt-0 flex flex-col gap-2.5">
-                <!-- Live Whop checkout link -->
-                <button onclick="window.open('https://whop.com/omnidesk-2bcc/omnidesk-pro', '_blank')" class="w-full bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-600 hover:to-orange-600 text-slate-950 py-3.5 rounded-2xl font-bold shadow-md shadow-amber-500/20 flex items-center justify-center gap-2 transition-all cursor-pointer">
-                    <i class="fa-solid fa-gem text-amber-950"></i>
-                    <span>Subscribe via Whop — ₱150/mo</span>
+                <!-- WHOP SUBSCRIPTION ALTERNATIVE -->
+                <button type="button" onclick="window.open('https://whop.com/omnidesk-2bcc/omnidesk-pro', '_blank', 'noopener,noreferrer')" class="w-full bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-600 hover:to-orange-600 text-slate-950 py-3.5 rounded-2xl font-bold flex items-center justify-center gap-2 transition-all cursor-pointer shadow-lg shadow-amber-500/10">
+                    <i class="fa-solid fa-gem"></i>
+                    <span>Subscribe via Whop (Cards &amp; Alternative QR)</span>
                 </button>
-                <div class="text-center text-[10px] text-slate-400 flex items-center justify-center gap-1">
-                    <i class="fa-solid fa-shield-halved"></i>
-                    <span>Secured by Whop. Supports GCash, Cards & Apple Pay. Cancel anytime.</span>
-                </div>
             </div>
         </div>
     </div>
@@ -411,73 +417,58 @@
     <!-- FOOTER -->
     <footer class="bg-slate-950 border-t border-slate-900 py-6 mt-auto">
         <div class="max-w-7xl mx-auto px-4 text-center text-xs text-slate-500 flex flex-col sm:flex-row items-center justify-between gap-3">
-            <div class="flex items-center gap-2">
-                <span class="font-bold text-slate-300">OmniDesk</span>
-                <span>• All-in-one classroom & meeting productivity app.</span>
-            </div>
-            <div class="flex items-center gap-4">
-                <span>All session data auto-saves securely in your browser.</span>
-                <span class="text-slate-600">|</span>
-                <span class="text-indigo-400 font-semibold cursor-pointer" onclick="openSubscriptionModal()">Get Pro Tier</span>
-            </div>
+            <div><span class="font-bold text-slate-300">OmniDesk</span> &bull; Classroom &amp; meeting workspace.</div>
+            <div>Data saves in your browser. Pro access verified via omnideskv1@gmail.com.</div>
         </div>
     </footer>
 
-    <!-- LOGIC SCRIPT -->
     <script>
-        // Preset Data
         const PRESETS = {
             school: {
-                title: "Classroom Session",
                 pickerTitle: "Student Picker",
-                roster: "Emily Chen, Marcus Vance, Mateo Rodriguez, Sophia Alwi, David Kim, Maya Lin, Jordan Brooks, Sarah Miller, Chloe Dupont, Tariq Ahmed",
+                roster: "Emily Chen, Marcus Vance, Mateo Rodriguez, Sophia Alwi, David Kim, Maya Lin",
                 agenda: [
                     { time: 5, label: "Warm-up / Attendance", active: true },
                     { time: 15, label: "Main Topic Presentation", active: false },
-                    { time: 10, label: "Interactive Group Activity", active: false },
-                    { time: 5, label: "Q&A & Wrap-up", active: false }
+                    { time: 10, label: "Interactive Group Activity", active: false }
                 ],
                 meetings: [
-                    { platform: "zoom", title: "Math Class Zoom Call", url: "https://zoom.us/j/123456789", info: "ID: 123 456 789 • Pass: 1122" },
-                    { platform: "meet", title: "Google Meet Breakout Room", url: "https://meet.google.com/abc-defg-hij", info: "Classroom Room 1" }
+                    { platform: "zoom", title: "Math Class Zoom Call", url: "https://zoom.us/j/123456789", info: "Room 1" },
+                    { platform: "meet", title: "Google Meet Breakout", url: "https://meet.google.com/abc-defg-hij", info: "Classroom" }
                 ],
                 tasks: [
                     { id: 1, text: "Review chapter 4 homework", status: "todo" },
-                    { id: 2, text: "Group discussion on key themes", status: "progress" },
+                    { id: 2, text: "Group discussion", status: "progress" },
                     { id: 3, text: "Collect sign-in sheet", status: "completed" }
                 ],
                 resources: [
-                    { title: "Course Syllabus & Schedule", url: "https://docs.google.com", category: "Reference" },
-                    { title: "Slides: Introduction to Geometry", url: "https://slides.google.com", category: "Slides" },
-                    { title: "Quiz Assignment Link", url: "https://forms.google.com", category: "Homework" }
+                    { title: "Course Syllabus", url: "https://docs.google.com", category: "Reference" },
+                    { title: "Quiz Link", url: "https://forms.google.com", category: "Homework" }
                 ],
-                notes: "CLASSROOM NOTES:\n- Announcements: Assignment 2 due Friday midnight.\n- Concept breakdown: Visual overview of theorem proofs.\n- Group exercise: breakout into pairs for 5 minutes.\n- Muddiest point: clarify variable dependencies before dismissal."
+                notes: "CLASSROOM NOTES:\n- Assignment due Friday."
             },
             office: {
-                title: "Team Sync / Meeting",
                 pickerTitle: "Speaker Picker",
-                roster: "Sarah (Product), James (Dev), Elena (Design), Kenji (Marketing), Priya (Operations), Michael (QA)",
+                roster: "Sarah (Product), James (Dev), Elena (Design), Kenji (Marketing)",
                 agenda: [
-                    { time: 5, label: "Icebreaker & Status Check-in", active: true },
-                    { time: 15, label: "Project Milestone Review", active: false },
-                    { time: 10, label: "Blockers & Action Items", active: false },
-                    { time: 5, label: "Next Steps & Deadlines", active: false }
+                    { time: 5, label: "Icebreaker & Check-in", active: true },
+                    { time: 15, label: "Milestone Review", active: false },
+                    { time: 10, label: "Action Items", active: false }
                 ],
                 meetings: [
-                    { platform: "meet", title: "Daily Sync Meet", url: "https://meet.google.com/xyz-pdqr-stw", info: "Quick 15m check-in" },
-                    { platform: "teams", title: "Company Wide Teams Room", url: "https://teams.microsoft.com/l/meetup-join", info: "Main Sync Call" }
+                    { platform: "meet", title: "Daily Sync Meet", url: "https://meet.google.com/xyz-pdqr-stw", info: "15m check-in" },
+                    { platform: "teams", title: "Teams All-Hands", url: "https://teams.microsoft.com", info: "Main call" }
                 ],
                 tasks: [
-                    { id: 1, text: "Finalize Q3 release scope", status: "todo" },
-                    { id: 2, text: "Update product roadmap slide", status: "progress" },
-                    { id: 3, text: "Approve budget proposal", status: "completed" }
+                    { id: 1, text: "Finalize release scope", status: "todo" },
+                    { id: 2, text: "Update roadmap slide", status: "progress" },
+                    { id: 3, text: "Approve budget", status: "completed" }
                 ],
                 resources: [
-                    { title: "Project Board (Jira/Trello)", url: "https://trello.com", category: "Workboard" },
-                    { title: "Q3 Strategy Presentation", url: "https://slides.google.com", category: "Deck" },
-                    { title: "Team Shared Drive", url: "https://drive.google.com", category: "Assets" }
+                    { title: "Project Board", url: "https://trello.com", category: "Workboard" },
+                    { title: "Shared Drive", url: "https://drive.google.com", category: "Assets" }
                 ],
-                notes: "MEETING MINUTES:\n- Present: Product, Dev, Design, Marketing, Ops.\n- Q2 Review: KPI targets met at 104%.\n- Major milestone: beta release scheduled for next Tuesday.\n- Action item: James to sync with DevOps on deployment pipeline.\n- Next meeting: Thursday at 10:00 AM."
+                notes: "MEETING MINUTES:\n- Sync blockers and next deadlines."
             }
         };
 
@@ -490,10 +481,15 @@
         let resources = [];
         let meetings = [];
         let isProUser = false;
+        let currentUser = null;
+        let audioCtx = null;
 
-        // Audio synthesizer for authentic sound effects
-        const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
         function playSound(type) {
+            const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+            if (!AudioContextClass) return;
+            if (!audioCtx) audioCtx = new AudioContextClass();
+            if (audioCtx.state === 'suspended') audioCtx.resume();
+
             const osc = audioCtx.createOscillator();
             const gain = audioCtx.createGain();
             osc.connect(gain);
@@ -502,37 +498,33 @@
             if (type === 'bell') {
                 osc.type = 'sine';
                 osc.frequency.setValueAtTime(880, audioCtx.currentTime);
-                osc.frequency.exponentialRampToValueAtTime(1200, audioCtx.currentTime + 0.1);
-                gain.gain.setValueAtTime(0.3, audioCtx.currentTime);
-                gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.8);
+                gain.gain.setValueAtTime(0.25, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.7);
                 osc.start();
-                osc.stop(audioCtx.currentTime + 0.8);
+                osc.stop(audioCtx.currentTime + 0.7);
             } else if (type === 'chime') {
                 osc.type = 'triangle';
-                osc.frequency.setValueAtTime(523.25, audioCtx.currentTime); // C5
-                osc.frequency.setValueAtTime(659.25, audioCtx.currentTime + 0.1); // E5
-                osc.frequency.setValueAtTime(783.99, audioCtx.currentTime + 0.2); // G5
+                osc.frequency.setValueAtTime(659.25, audioCtx.currentTime);
                 gain.gain.setValueAtTime(0.2, audioCtx.currentTime);
-                gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.6);
+                gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.5);
                 osc.start();
-                osc.stop(audioCtx.currentTime + 0.6);
-            } else if (type === 'buzzer') {
+                osc.stop(audioCtx.currentTime + 0.5);
+            } else {
                 osc.type = 'sawtooth';
                 osc.frequency.setValueAtTime(220, audioCtx.currentTime);
                 gain.gain.setValueAtTime(0.15, audioCtx.currentTime);
-                gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.4);
+                gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.35);
                 osc.start();
-                osc.stop(audioCtx.currentTime + 0.4);
+                osc.stop(audioCtx.currentTime + 0.35);
             }
         }
 
-        // Live Clock
         setInterval(() => {
             const now = new Date();
             document.getElementById('live-clock').innerText = now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' });
         }, 1000);
 
-        window.onload = function() {
+        window.onload = function () {
             const savedData = localStorage.getItem('omnidesk_data_v3');
             if (savedData) {
                 const data = JSON.parse(savedData);
@@ -542,15 +534,65 @@
                 resources = data.resources || [];
                 meetings = data.meetings || [];
                 isProUser = !!data.isProUser;
-                document.getElementById('session-notes').value = data.notes || "";
-                document.getElementById('roster-input').value = data.roster || "";
+                document.getElementById('session-notes').value = data.notes || '';
+                document.getElementById('roster-input').value = data.roster || '';
                 updateModeButtons();
                 updateProUI();
+                renderAll();
             } else {
                 setPreset('school');
             }
-            renderAll();
+            renderAuthUI();
         };
+
+        function openAuthModal() {
+            const bar = document.getElementById('auth-signed-in-bar');
+            if (currentUser) {
+                document.getElementById('auth-name').value = currentUser.name || '';
+                document.getElementById('auth-email').value = currentUser.email || '';
+                document.getElementById('auth-role').value = currentUser.role || 'school';
+                document.getElementById('auth-status-text').textContent = `Signed in as ${currentUser.email}`;
+                bar.classList.remove('hidden');
+            } else {
+                bar.classList.add('hidden');
+            }
+            document.getElementById('auth-modal').classList.remove('hidden');
+        }
+
+        function closeAuthModal() {
+            document.getElementById('auth-modal').classList.add('hidden');
+        }
+
+        function handleSignUp(e) {
+            e.preventDefault();
+            currentUser = {
+                name: document.getElementById('auth-name').value.trim(),
+                email: document.getElementById('auth-email').value.trim(),
+                role: document.getElementById('auth-role').value
+            };
+            localStorage.setItem('omnidesk_user_v1', JSON.stringify(currentUser));
+            setPreset(currentUser.role);
+            renderAuthUI();
+            closeAuthModal();
+        }
+
+        function signOutUser() {
+            currentUser = null;
+            localStorage.removeItem('omnidesk_user_v1');
+            document.getElementById('auth-name').value = '';
+            document.getElementById('auth-email').value = '';
+            renderAuthUI();
+            closeAuthModal();
+        }
+
+        function renderAuthUI() {
+            const savedUser = localStorage.getItem('omnidesk_user_v1');
+            currentUser = savedUser ? JSON.parse(savedUser) : null;
+            const label = document.getElementById('auth-btn-label');
+            if (label) {
+                label.textContent = currentUser && currentUser.name ? currentUser.name.split(' ')[0] : 'Sign Up';
+            }
+        }
 
         function setPreset(mode) {
             currentPreset = mode;
@@ -561,14 +603,8 @@
             meetings = JSON.parse(JSON.stringify(data.meetings));
             document.getElementById('session-notes').value = data.notes;
             document.getElementById('roster-input').value = data.roster;
-            
-            if (agenda.length > 0) {
-                timerSeconds = agenda[0].time * 60;
-                document.getElementById('timer-label').innerText = `Segment: ${agenda[0].label}`;
-            } else {
-                timerSeconds = 25 * 60;
-                document.getElementById('timer-label').innerText = "General Session";
-            }
+            timerSeconds = (agenda[0] ? agenda[0].time : 25) * 60;
+            document.getElementById('timer-label').innerText = `Segment: ${agenda[0] ? agenda[0].label : 'General Session'}`;
             updateTimerDisplay();
             updateModeButtons();
             saveState();
@@ -578,39 +614,23 @@
         function updateModeButtons() {
             const schoolBtn = document.getElementById('mode-school-btn');
             const officeBtn = document.getElementById('mode-office-btn');
-            const pickerTitle = document.getElementById('picker-title');
-
-            if (currentPreset === 'school') {
-                schoolBtn.className = "flex items-center gap-2 px-4 py-1.5 rounded-lg text-xs font-bold transition-all bg-indigo-600 text-white shadow-md shadow-indigo-600/20";
-                officeBtn.className = "flex items-center gap-2 px-4 py-1.5 rounded-lg text-xs font-bold transition-all text-slate-400 hover:text-slate-100";
-                pickerTitle.innerText = "Student Picker";
-            } else {
-                officeBtn.className = "flex items-center gap-2 px-4 py-1.5 rounded-lg text-xs font-bold transition-all bg-indigo-600 text-white shadow-md shadow-indigo-600/20";
-                schoolBtn.className = "flex items-center gap-2 px-4 py-1.5 rounded-lg text-xs font-bold transition-all text-slate-400 hover:text-slate-100";
-                pickerTitle.innerText = "Speaker Picker";
-            }
+            document.getElementById('picker-title').innerText = PRESETS[currentPreset].pickerTitle;
+            schoolBtn.className = `flex items-center gap-2 px-4 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${currentPreset === 'school' ? 'bg-indigo-600 text-white' : 'text-slate-400 hover:text-slate-100'}`;
+            officeBtn.className = `flex items-center gap-2 px-4 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${currentPreset === 'office' ? 'bg-indigo-600 text-white' : 'text-slate-400 hover:text-slate-100'}`;
         }
 
-        function openSubscriptionModal() {
-            document.getElementById('sub-modal').classList.remove('hidden');
-        }
-
-        function closeSubscriptionModal() {
-            document.getElementById('sub-modal').classList.add('hidden');
-        }
+        function openSubscriptionModal() { document.getElementById('sub-modal').classList.remove('hidden'); }
+        function closeSubscriptionModal() { document.getElementById('sub-modal').classList.add('hidden'); }
 
         function updateProUI() {
-            const badge = document.getElementById('pro-badge');
-            const btn = document.getElementById('upgrade-btn');
             if (isProUser) {
-                badge.classList.remove('hidden');
-                btn.innerHTML = `<i class="fa-solid fa-gem text-amber-200"></i><span>Pro Active</span>`;
-                btn.className = "flex items-center gap-1.5 bg-emerald-600 text-white px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-bold shadow-md transition-all cursor-default";
-                btn.onclick = null;
+                document.getElementById('pro-badge').classList.remove('hidden');
+                const btn = document.getElementById('upgrade-btn');
+                btn.innerHTML = `<i class="fa-solid fa-gem"></i><span>Pro Active</span>`;
+                btn.className = "flex items-center gap-1.5 bg-emerald-600 text-white px-3.5 py-2.5 rounded-xl text-xs font-bold";
             }
         }
 
-        // Timer Mechanics
         function updateTimerDisplay() {
             const m = Math.floor(timerSeconds / 60).toString().padStart(2, '0');
             const s = (timerSeconds % 60).toString().padStart(2, '0');
@@ -618,13 +638,11 @@
         }
 
         function toggleTimer() {
-            const btn = document.getElementById('play-pause-btn');
             const icon = document.getElementById('play-icon');
             if (isTimerRunning) {
                 clearInterval(timerInterval);
                 isTimerRunning = false;
                 icon.className = "fa-solid fa-play text-base";
-                btn.className = "bg-indigo-600 hover:bg-indigo-50 text-white w-11 h-11 rounded-xl flex items-center justify-center shadow-lg shadow-indigo-600/30 transition-all";
             } else {
                 timerInterval = setInterval(() => {
                     if (timerSeconds > 0) {
@@ -635,19 +653,17 @@
                         isTimerRunning = false;
                         icon.className = "fa-solid fa-play text-base";
                         playSound('bell');
-                        alert("Time's up for this session segment!");
                     }
                 }, 1000);
                 isTimerRunning = true;
                 icon.className = "fa-solid fa-pause text-base";
-                btn.className = "bg-amber-500 hover:bg-amber-400 text-white w-11 h-11 rounded-xl flex items-center justify-center shadow-lg shadow-amber-500/30 transition-all";
             }
         }
 
         function resetTimer() {
             if (isTimerRunning) toggleTimer();
-            const activeAgenda = agenda.find(a => a.active);
-            timerSeconds = activeAgenda ? activeAgenda.time * 60 : 25 * 60;
+            const active = agenda.find(a => a.active);
+            timerSeconds = (active ? active.time : 25) * 60;
             updateTimerDisplay();
         }
 
@@ -657,7 +673,7 @@
         }
 
         function selectAgendaItem(index) {
-            agenda.forEach((a, i) => a.active = (i === index));
+            agenda.forEach((a, i) => a.active = i === index);
             timerSeconds = agenda[index].time * 60;
             document.getElementById('timer-label').innerText = `Segment: ${agenda[index].label}`;
             updateTimerDisplay();
@@ -665,176 +681,11 @@
             saveState();
         }
 
-        // Random Picker with Confetti Effect
-        function pickRandom() {
-            const rosterText = document.getElementById('roster-input').value;
-            const names = rosterText.split(',').map(n => n.trim()).filter(n => n.length > 0);
-            const display = document.getElementById('picked-name');
-
-            if (names.length === 0) {
-                display.innerHTML = `<span class="text-rose-400 text-xs">Add names to the roster first!</span>`;
-                return;
-            }
-
-            display.classList.add('animate-pulse');
-            playSound('chime');
-
-            let count = 0;
-            const cycle = setInterval(() => {
-                const randomName = names[Math.floor(Math.random() * names.length)];
-                display.innerText = randomName;
-                count++;
-                if (count > 12) {
-                    clearInterval(cycle);
-                    const finalName = names[Math.floor(Math.random() * names.length)];
-                    display.innerHTML = `<span class="text-amber-400 text-xl font-extrabold flex items-center justify-center gap-1.5"><i class="fa-solid fa-star text-amber-400 animate-bounce"></i>${finalName}</span>`;
-                    display.classList.remove('animate-pulse');
-                    confetti({ particleCount: 40, spread: 60, origin: { y: 0.7 } });
-                }
-            }, 80);
-        }
-
-        // Action Board
-        function addTask() {
-            const input = document.getElementById('new-task-input');
-            const text = input.value.trim();
-            if (!text) return;
-
-            tasks.push({
-                id: Date.now(),
-                text: text,
-                status: 'todo'
-            });
-
-            input.value = '';
-            renderTasks();
-            saveState();
-        }
-
-        function moveTask(id, nextStatus) {
-            const task = tasks.find(t => t.id === id);
-            if (task) {
-                task.status = nextStatus;
-                renderTasks();
-                saveState();
-            }
-        }
-
-        function deleteTask(id) {
-            tasks = tasks.filter(t => t.id !== id);
-            renderTasks();
-            saveState();
-        }
-
-        // Quick Links / Resources
-        function addResourcePrompt() {
-            const title = prompt("Enter link title / resource name:");
-            if (!title) return;
-            let url = prompt("Enter URL (e.g., https://google.com):");
-            if (!url) return;
-            if (!/^https?:\/\//i.test(url)) url = "https://" + url;
-            const category = prompt("Enter category (e.g., Slides, Docs, Assignment, Link):", "Link") || "Link";
-
-            resources.push({ title, url, category });
-            renderResources();
-            saveState();
-        }
-
-        function deleteResource(index) {
-            resources.splice(index, 1);
-            renderResources();
-            saveState();
-        }
-
-        // Meeting Links Functionality
-        function addMeetingPrompt() {
-            const title = prompt("Meeting Name (e.g., Science Period 3 Zoom, Weekly Marketing Sync):");
-            if (!title) return;
-            let url = prompt("Paste video meeting URL (Zoom, Google Meet, Teams, etc.):");
-            if (!url) return;
-            if (!/^https?:\/\//i.test(url)) url = "https://" + url;
-            
-            const platformChoice = prompt("Type platform name (zoom, meet, teams, or other):", "zoom").toLowerCase();
-            const platform = ["zoom", "meet", "teams"].includes(platformChoice) ? platformChoice : "other";
-            const info = prompt("Meeting notes (e.g. Passcode, ID, or time):", "Click to Join Call") || "Click to Join Call";
-
-            meetings.push({ platform, title, url, info });
-            renderMeetings();
-            saveState();
-        }
-
-        function deleteMeeting(index) {
-            if (confirm("Remove this meeting link?")) {
-                meetings.splice(index, 1);
-                renderMeetings();
-                saveState();
-            }
-        }
-
-        function renderMeetings() {
-            const container = document.getElementById('meetings-grid');
-            container.innerHTML = '';
-
-            if (meetings.length === 0) {
-                container.innerHTML = `
-                    <div class="col-span-full py-6 text-center border border-dashed border-slate-800 rounded-xl bg-slate-950/40 text-slate-500 text-sm">
-                        <i class="fa-solid fa-video-slash text-lg mb-1 block"></i>
-                        No meeting rooms linked yet. Click "+ Link Meeting" to add Zoom, Meet, or Teams.
-                    </div>
-                `;
-                return;
-            }
-
-            meetings.forEach((m, i) => {
-                let badgeColor = "bg-slate-800 text-slate-300";
-                let icon = '<i class="fa-solid fa-video"></i>';
-                let btnColor = "bg-slate-800 hover:bg-slate-700";
-
-                if (m.platform === 'zoom') {
-                    badgeColor = "bg-blue-500/10 text-blue-400 border-blue-500/20";
-                    icon = '<i class="fa-solid fa-video text-blue-400"></i>';
-                    btnColor = "bg-blue-600 hover:bg-blue-500";
-                } else if (m.platform === 'meet') {
-                    badgeColor = "bg-emerald-500/10 text-emerald-400 border-emerald-500/20";
-                    icon = '<i class="fa-solid fa-camera text-emerald-400"></i>';
-                    btnColor = "bg-emerald-600 hover:bg-emerald-500";
-                } else if (m.platform === 'teams') {
-                    badgeColor = "bg-violet-500/10 text-violet-400 border-violet-500/20";
-                    icon = '<i class="fa-solid fa-users text-violet-400"></i>';
-                    btnColor = "bg-violet-600 hover:bg-violet-500";
-                }
-
-                const div = document.createElement('div');
-                div.className = "bg-slate-950/60 border border-slate-800 rounded-xl p-3.5 flex flex-col justify-between hover:border-indigo-500/30 hover:shadow-lg transition-all";
-                div.innerHTML = `
-                    <div class="flex items-start justify-between mb-2">
-                        <div class="flex items-center gap-2">
-                            <span class="w-7 h-7 flex items-center justify-center rounded-lg ${badgeColor} text-xs">${icon}</span>
-                            <span class="text-[10px] uppercase font-bold tracking-wider text-slate-400">${m.platform}</span>
-                        </div>
-                        <button onclick="deleteMeeting(${i})" class="text-slate-500 hover:text-rose-400 p-0.5 transition-colors"><i class="fa-solid fa-xmark text-xs"></i></button>
-                    </div>
-                    <h3 class="font-bold text-slate-100 text-sm truncate mb-0.5">${m.title}</h3>
-                    <p class="text-xs text-slate-400 truncate mb-2.5">${m.info}</p>
-                    <a href="${m.url}" target="_blank" class="w-full text-center ${btnColor} text-white text-xs font-bold py-1.5 px-3 rounded-lg flex items-center justify-center gap-1.5 transition-all shadow-sm">
-                        <i class="fa-solid fa-arrow-up-right-from-square"></i> Join Meeting
-                    </a>
-                `;
-                container.appendChild(div);
-            });
-        }
-
-        // Agenda Editing
         function addAgendaItem() {
-            const label = prompt("Segment Name (e.g., Group Discussion, QA):");
+            const label = prompt("Segment Name:");
             if (!label) return;
-            const minutes = parseInt(prompt("Duration in minutes:", "10"), 10) || 10;
-
-            agenda.push({
-                time: minutes,
-                label: label,
-                active: agenda.length === 0
-            });
+            const time = parseInt(prompt("Minutes:", "10"), 10) || 10;
+            agenda.push({ time, label, active: agenda.length === 0 });
             renderAgenda();
             saveState();
         }
@@ -845,7 +696,80 @@
             saveState();
         }
 
-        // Render Functions
+        function pickRandom() {
+            const names = document.getElementById('roster-input').value.split(',').map(n => n.trim()).filter(Boolean);
+            const display = document.getElementById('picked-name');
+            if (!names.length) return;
+            playSound('chime');
+            let count = 0;
+            const cycle = setInterval(() => {
+                display.innerText = names[Math.floor(Math.random() * names.length)];
+                if (++count > 10) {
+                    clearInterval(cycle);
+                    const winner = names[Math.floor(Math.random() * names.length)];
+                    display.innerHTML = `<span class="text-amber-400 text-xl font-extrabold">${winner}</span>`;
+                    if (typeof confetti === 'function') confetti({ particleCount: 35, spread: 60, origin: { y: 0.7 } });
+                }
+            }, 80);
+        }
+
+        function addTask() {
+            const input = document.getElementById('new-task-input');
+            const text = input.value.trim();
+            if (!text) return;
+            tasks.push({ id: Date.now(), text, status: 'todo' });
+            input.value = '';
+            renderTasks();
+            saveState();
+        }
+
+        function moveTask(id, status) {
+            const task = tasks.find(t => t.id === id);
+            if (task) task.status = status;
+            renderTasks();
+            saveState();
+        }
+
+        function deleteTask(id) {
+            tasks = tasks.filter(t => t.id !== id);
+            renderTasks();
+            saveState();
+        }
+
+        function addMeetingPrompt() {
+            const title = prompt("Meeting Name:");
+            if (!title) return;
+            let url = prompt("Meeting URL:");
+            if (!url) return;
+            if (!/^https?:\/\//i.test(url)) url = "https://" + url;
+            meetings.push({ platform: "meet", title, url, info: "Click to Join" });
+            renderMeetings();
+            saveState();
+        }
+
+        function deleteMeeting(index) {
+            meetings.splice(index, 1);
+            renderMeetings();
+            saveState();
+        }
+
+        function addResourcePrompt() {
+            const title = prompt("Resource Title:");
+            if (!title) return;
+            let url = prompt("URL:");
+            if (!url) return;
+            if (!/^https?:\/\//i.test(url)) url = "https://" + url;
+            resources.push({ title, url, category: "Link" });
+            renderResources();
+            saveState();
+        }
+
+        function deleteResource(index) {
+            resources.splice(index, 1);
+            renderResources();
+            saveState();
+        }
+
         function renderAll() {
             renderAgenda();
             renderMeetings();
@@ -858,109 +782,66 @@
             list.innerHTML = '';
             agenda.forEach((item, i) => {
                 const div = document.createElement('div');
-                div.className = `flex items-center justify-between p-2.5 rounded-xl border text-xs transition-all cursor-pointer ${
-                    item.active 
-                    ? 'bg-indigo-500/10 border-indigo-500/40 text-white font-bold shadow-sm' 
-                    : 'bg-slate-950/40 hover:bg-slate-900 border-slate-800 text-slate-300'
-                }`;
+                div.className = `flex items-center justify-between p-2.5 rounded-xl border text-xs cursor-pointer ${item.active ? 'bg-indigo-500/10 border-indigo-500/40 text-white font-bold' : 'bg-slate-950/40 border-slate-800 text-slate-300'}`;
                 div.onclick = () => selectAgendaItem(i);
-                div.innerHTML = `
-                    <div class="flex items-center gap-2">
-                        <span class="w-5 h-5 flex items-center justify-center rounded-full text-[10px] ${item.active ? 'bg-indigo-500 text-white font-bold' : 'bg-slate-800 text-slate-400'}">${i+1}</span>
-                        <span>${item.label}</span>
-                    </div>
-                    <div class="flex items-center gap-2">
-                        <span class="text-[10px] px-2 py-0.5 rounded bg-slate-900 border border-slate-800 font-semibold">${item.time} min</span>
-                        <button onclick="event.stopPropagation(); deleteAgendaItem(${i});" class="text-slate-500 hover:text-rose-400 p-1"><i class="fa-solid fa-trash-can text-[10px]"></i></button>
-                    </div>
-                `;
+                div.innerHTML = `<span>${i + 1}. ${item.label}</span><span class="flex items-center gap-2"><span>${item.time}m</span><button type="button" onclick="event.stopPropagation(); deleteAgendaItem(${i});" class="text-slate-500 hover:text-rose-400 cursor-pointer"><i class="fa-solid fa-trash-can"></i></button></span>`;
                 list.appendChild(div);
             });
         }
 
-        function renderTasks() {
-            const colTodo = document.getElementById('col-todo');
-            const colProgress = document.getElementById('col-progress');
-            const colCompleted = document.getElementById('col-completed');
-
-            colTodo.innerHTML = '';
-            colProgress.innerHTML = '';
-            colCompleted.innerHTML = '';
-
-            let cTodo = 0, cProgress = 0, cComp = 0;
-
-            tasks.forEach(task => {
+        function renderMeetings() {
+            const grid = document.getElementById('meetings-grid');
+            grid.innerHTML = '';
+            meetings.forEach((m, i) => {
                 const div = document.createElement('div');
-                div.className = "bg-slate-900/80 p-2.5 rounded-xl border border-slate-800/80 shadow-sm text-xs flex flex-col gap-1.5 hover:border-slate-700 transition-all";
-                
-                let controls = '';
-                if (task.status === 'todo') {
-                    cTodo++;
-                    controls = `
-                        <button onclick="moveTask(${task.id}, 'progress')" class="text-amber-400 hover:text-amber-300 font-bold">Start →</button>
-                    `;
-                } else if (task.status === 'progress') {
-                    cProgress++;
-                    controls = `
-                        <button onclick="moveTask(${task.id}, 'todo')" class="text-slate-500 hover:text-slate-400">← Back</button>
-                        <button onclick="moveTask(${task.id}, 'completed')" class="text-emerald-400 hover:text-emerald-300 font-bold">Finish ✓</button>
-                    `;
-                } else {
-                    cComp++;
-                    controls = `
-                        <button onclick="moveTask(${task.id}, 'progress')" class="text-slate-500 hover:text-slate-400">Reopen</button>
-                    `;
-                }
+                div.className = "bg-slate-950/60 border border-slate-800 rounded-xl p-3.5 flex flex-col justify-between gap-2";
+                div.innerHTML = `<div class="flex justify-between items-start"><span class="font-bold text-sm text-white truncate">${m.title}</span><button type="button" onclick="deleteMeeting(${i})" class="text-slate-500 hover:text-rose-400 cursor-pointer"><i class="fa-solid fa-xmark"></i></button></div><p class="text-xs text-slate-400">${m.info}</p><a href="${m.url}" target="_blank" rel="noopener noreferrer" class="bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold py-1.5 px-3 rounded-lg text-center">Join Meeting</a>`;
+                grid.appendChild(div);
+            });
+        }
 
-                div.innerHTML = `
-                    <div class="flex justify-between items-start gap-1">
-                        <p class="font-medium text-slate-200 break-words ${task.status === 'completed' ? 'line-through text-slate-500' : ''}">${task.text}</p>
-                        <button onclick="deleteTask(${task.id})" class="text-slate-500 hover:text-rose-400 p-0.5"><i class="fa-solid fa-xmark"></i></button>
-                    </div>
-                    <div class="flex justify-end gap-2 border-t border-slate-800/60 pt-1.5 text-[10px]">
-                        ${controls}
-                    </div>
-                `;
+        function renderTasks() {
+            const cols = { todo: document.getElementById('col-todo'), progress: document.getElementById('col-progress'), completed: document.getElementById('col-completed') };
+            Object.values(cols).forEach(el => el.innerHTML = '');
+            const counts = { todo: 0, progress: 0, completed: 0 };
 
-                if (task.status === 'todo') colTodo.appendChild(div);
-                else if (task.status === 'progress') colProgress.appendChild(div);
-                else colCompleted.appendChild(div);
+            tasks.forEach(t => {
+                counts[t.status]++;
+                const div = document.createElement('div');
+                div.className = "bg-slate-900/80 p-2.5 rounded-xl border border-slate-800 text-xs flex flex-col gap-1.5";
+                const nextBtn = t.status === 'todo'
+                    ? `<button type="button" onclick="moveTask(${t.id}, 'progress')" class="text-amber-400 font-bold cursor-pointer">Start</button>`
+                    : t.status === 'progress'
+                        ? `<button type="button" onclick="moveTask(${t.id}, 'completed')" class="text-emerald-400 font-bold cursor-pointer">Finish</button>`
+                        : `<button type="button" onclick="moveTask(${t.id}, 'todo')" class="text-slate-400 cursor-pointer">Reopen</button>`;
+                div.innerHTML = `<div class="flex justify-between gap-2"><span class="${t.status === 'completed' ? 'line-through text-slate-500' : 'text-slate-200'}">${t.text}</span><button type="button" onclick="deleteTask(${t.id})" class="text-slate-500 hover:text-rose-400 cursor-pointer"><i class="fa-solid fa-xmark"></i></button></div><div class="flex justify-end">${nextBtn}</div>`;
+                cols[t.status].appendChild(div);
             });
 
-            document.getElementById('todo-count').innerText = cTodo;
-            document.getElementById('progress-count').innerText = cProgress;
-            document.getElementById('completed-count').innerText = cComp;
+            document.getElementById('todo-count').innerText = counts.todo;
+            document.getElementById('progress-count').innerText = counts.progress;
+            document.getElementById('completed-count').innerText = counts.completed;
         }
 
         function renderResources() {
             const list = document.getElementById('resources-list');
             list.innerHTML = '';
-            resources.forEach((res, i) => {
+            resources.forEach((r, i) => {
                 const div = document.createElement('div');
-                div.className = "flex items-center justify-between p-2.5 rounded-xl border border-slate-800 bg-slate-950/40 hover:bg-slate-900 transition-all text-xs";
-                div.innerHTML = `
-                    <div class="flex items-center gap-2 overflow-hidden mr-2">
-                        <span class="text-[9px] uppercase font-extrabold tracking-wider px-2 py-0.5 rounded bg-indigo-500/10 text-indigo-300 border border-indigo-500/20">${res.category}</span>
-                        <a href="${res.url}" target="_blank" class="font-medium text-slate-300 hover:text-indigo-400 truncate underline decoration-dotted">${res.title}</a>
-                    </div>
-                    <button onclick="deleteResource(${i})" class="text-slate-500 hover:text-rose-400 p-1 flex-shrink-0"><i class="fa-solid fa-trash-can text-[10px]"></i></button>
-                `;
+                div.className = "flex items-center justify-between p-2.5 rounded-xl border border-slate-800 bg-slate-950/40 text-xs";
+                div.innerHTML = `<a href="${r.url}" target="_blank" rel="noopener noreferrer" class="text-indigo-300 hover:underline truncate">${r.title}</a><button type="button" onclick="deleteResource(${i})" class="text-slate-500 hover:text-rose-400 cursor-pointer"><i class="fa-solid fa-trash-can"></i></button>`;
                 list.appendChild(div);
             });
         }
 
-        // Persistence
         function saveNotes() {
-            const indicator = document.getElementById('autosave-indicator');
-            indicator.innerHTML = "<i class='fa-solid fa-spinner animate-spin mr-1'></i>Saving...";
             saveState();
-            setTimeout(() => {
-                indicator.innerHTML = "<i class='fa-solid fa-cloud-arrow-up mr-1'></i>Saved locally";
-            }, 600);
+            const indicator = document.getElementById('autosave-indicator');
+            indicator.textContent = "Saved locally";
         }
 
         function saveState() {
-            const data = {
+            localStorage.setItem('omnidesk_data_v3', JSON.stringify({
                 currentPreset,
                 agenda,
                 tasks,
@@ -969,66 +850,15 @@
                 isProUser,
                 notes: document.getElementById('session-notes').value,
                 roster: document.getElementById('roster-input').value
-            };
-            localStorage.setItem('omnidesk_data_v3', JSON.stringify(data));
+            }));
         }
 
-        // Summary Export as Text File
         function exportSession() {
             const notes = document.getElementById('session-notes').value;
-            const roster = document.getElementById('roster-input').value;
-            
-            let text = `==================================================\n`;
-            text += `OMNIDESK SESSION REPORT: ${currentPreset.toUpperCase()} MODE\n`;
-            text += `Date: ${new Date().toLocaleDateString()} ${new Date().toLocaleTimeString()}\n`;
-            text += `==================================================\n\n`;
-
-            text += `1. AGENDA TIMELINE:\n`;
-            agenda.forEach((a, i) => {
-                text += `   [${i+1}] ${a.label} (${a.time} min) ${a.active ? '-> Active Segment' : ''}\n`;
-            });
-            text += `\n`;
-
-            text += `2. MEETING ROOMS:\n`;
-            if (meetings.length === 0) text += `   No meeting rooms linked.\n`;
-            meetings.forEach(m => text += `   - [${m.platform.toUpperCase()}] ${m.title}: ${m.url} (${m.info})\n`);
-            text += `\n`;
-
-            text += `3. PARTICIPANT ROSTER:\n`;
-            text += `   ${roster || 'No roster provided.'}\n\n`;
-
-            text += `4. ACTION BOARD / TASKS:\n`;
-            const todo = tasks.filter(t => t.status === 'todo');
-            const progress = tasks.filter(t => t.status === 'progress');
-            const comp = tasks.filter(t => t.status === 'completed');
-
-            text += `   [TO DO]:\n`;
-            if (todo.length === 0) text += `   - None\n`;
-            todo.forEach(t => text += `   - ${t.text}\n`);
-
-            text += `\n   [IN PROGRESS]:\n`;
-            if (progress.length === 0) text += `   - None\n`;
-            progress.forEach(t => text += `   - ${t.text}\n`);
-
-            text += `\n   [COMPLETED]:\n`;
-            if (comp.length === 0) text += `   - None\n`;
-            comp.forEach(t => text += `   - ${t.text}\n`);
-            text += `\n`;
-
-            text += `5. RESOURCES & LINKS:\n`;
-            if (resources.length === 0) text += `   No resources added.\n`;
-            resources.forEach(r => text += `   - [${r.category}] ${r.title}: ${r.url}\n`);
-            text += `\n`;
-
-            text += `6. SESSION NOTES & MINUTES:\n`;
-            text += `--------------------------------------------------\n`;
-            text += notes || "No notes recorded.";
-            text += `\n--------------------------------------------------\n`;
-
-            const blob = new Blob([text], { type: 'text/plain' });
+            const blob = new Blob([`OmniDesk Summary (${currentPreset})\n\n${notes}`], { type: 'text/plain' });
             const a = document.createElement('a');
             a.href = URL.createObjectURL(blob);
-            a.download = `omnidesk-summary-${currentPreset}-${new Date().toISOString().slice(0,10)}.txt`;
+            a.download = `omnidesk-summary-${currentPreset}.txt`;
             a.click();
         }
     </script>
