@@ -24,7 +24,7 @@
                 </div>
                 <div>
                     <h1 class="text-xl font-bold tracking-tight text-slate-900">OmniDesk</h1>
-                    <p class="text-xs text-slate-500 font-medium">Universal Workspace for Schools & Offices</p>
+                    <p class="text-xs text-slate-500 font-medium">Universal Workspace with Integrated Meeting Rooms</p>
                 </div>
             </div>
             
@@ -124,9 +124,29 @@
             </div>
         </div>
 
-        <!-- CENTER & RIGHT: Task Board & Instant Notes & Links (8 cols) -->
+        <!-- CENTER & RIGHT: Meeting Rooms, Task Board & Instant Notes & Links (8 cols) -->
         <div class="lg:col-span-8 flex flex-col gap-6">
             
+            <!-- NEW: VIRTUAL MEETING & VIDEO CALL ROOMS -->
+            <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex flex-col gap-4">
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center gap-2">
+                        <span class="bg-indigo-100 text-indigo-700 p-2 rounded-lg"><i class="fa-solid fa-video"></i></span>
+                        <div>
+                            <h2 class="font-bold text-slate-900">Meeting Rooms & Video Calls</h2>
+                            <p class="text-xs text-slate-500">Connect to Zoom, Google Meet, Teams, or custom rooms</p>
+                        </div>
+                    </div>
+                    <button onclick="addMeetingPrompt()" class="bg-indigo-600 hover:bg-indigo-700 text-white px-3.5 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition-all shadow-sm">
+                        <i class="fa-solid fa-plus"></i> Link Meeting Room
+                    </button>
+                </div>
+
+                <div id="meetings-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
+                    <!-- Meeting cards injected here -->
+                </div>
+            </div>
+
             <!-- TASK / ACTION ITEMS BOARD -->
             <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex flex-col gap-4">
                 <div class="flex items-center justify-between">
@@ -184,7 +204,7 @@
                         </h2>
                         <span class="text-xs text-slate-400 font-medium italic" id="autosave-indicator">Saved locally</span>
                     </div>
-                    <textarea id="session-notes" oninput="saveNotes()" class="flex-1 w-full min-h-[220px] text-sm bg-slate-50 border border-slate-200 rounded-xl p-3.5 focus:ring-1 focus:ring-indigo-500 focus:border-indigo-500 outline-none resize-none leading-relaxed" placeholder="Type key decisions, lesson notes, student questions, or meeting minutes here..."></textarea>
+                    <textarea id="session-notes" oninput="saveNotes()" class="flex-1 w-full min-h-[200px] text-sm bg-slate-50 border border-slate-200 rounded-xl p-3.5 focus:ring-1 focus:ring-indigo-500 focus:border-indigo-500 outline-none resize-none leading-relaxed" placeholder="Type key decisions, lesson notes, student questions, or meeting minutes here..."></textarea>
                 </div>
 
                 <!-- QUICK RESOURCES & LINKS -->
@@ -197,7 +217,7 @@
                         <button onclick="addResourcePrompt()" class="text-xs text-indigo-600 hover:text-indigo-700 font-semibold">+ Add Link</button>
                     </div>
 
-                    <div id="resources-list" class="space-y-2.5 flex-1 min-h-[220px] overflow-y-auto">
+                    <div id="resources-list" class="space-y-2.5 flex-1 min-h-[200px] overflow-y-auto">
                         <!-- Resource items -->
                     </div>
                 </div>
@@ -230,6 +250,10 @@
                     { time: 10, label: "Interactive Group Activity", active: false },
                     { time: 5, label: "Q&A & Wrap-up", active: false }
                 ],
+                meetings: [
+                    { platform: "zoom", title: "Math Class Zoom Call", url: "https://zoom.us/j/123456789", info: "ID: 123 456 789 • Pass: 1122" },
+                    { platform: "meet", title: "Google Meet Breakout Room", url: "https://meet.google.com/abc-defg-hij", info: "Classroom Room 1" }
+                ],
                 tasks: [
                     { id: 1, text: "Review chapter 4 homework", status: "todo" },
                     { id: 2, text: "Group discussion on key themes", status: "progress" },
@@ -252,6 +276,10 @@
                     { time: 10, label: "Blockers & Action Items", active: false },
                     { time: 5, label: "Next Steps & Deadlines", active: false }
                 ],
+                meetings: [
+                    { platform: "meet", title: "Daily Sync Meet", url: "https://meet.google.com/xyz-pdqr-stw", info: "Quick 15m check-in" },
+                    { platform: "teams", title: "Company Wide Teams Room", url: "https://teams.microsoft.com/l/meetup-join", info: "Main Sync Call" }
+                ],
                 tasks: [
                     { id: 1, text: "Finalize Q3 release scope", status: "todo" },
                     { id: 2, text: "Update product roadmap slide", status: "progress" },
@@ -273,17 +301,18 @@
         let agenda = [];
         let tasks = [];
         let resources = [];
+        let meetings = [];
 
         // Initialization
         window.onload = function() {
-            // Load saved or use school preset
-            const savedData = localStorage.getItem('omnidesk_data');
+            const savedData = localStorage.getItem('omnidesk_data_v2');
             if (savedData) {
                 const data = JSON.parse(savedData);
                 currentPreset = data.currentPreset || 'school';
-                agenda = data.agenda;
-                tasks = data.tasks;
-                resources = data.resources;
+                agenda = data.agenda || [];
+                tasks = data.tasks || [];
+                resources = data.resources || [];
+                meetings = data.meetings || [];
                 document.getElementById('session-notes').value = data.notes || "";
                 document.getElementById('roster-input').value = data.roster || "";
                 updateModeButtons();
@@ -299,10 +328,10 @@
             agenda = JSON.parse(JSON.stringify(data.agenda));
             tasks = JSON.parse(JSON.stringify(data.tasks));
             resources = JSON.parse(JSON.stringify(data.resources));
+            meetings = JSON.parse(JSON.stringify(data.meetings));
             document.getElementById('session-notes').value = data.notes;
             document.getElementById('roster-input').value = data.roster;
             
-            // Set timer to first item duration
             if (agenda.length > 0) {
                 timerSeconds = agenda[0].time * 60;
                 document.getElementById('timer-label').innerText = `Segment: ${agenda[0].label}`;
@@ -466,6 +495,84 @@
             saveState();
         }
 
+        // Meeting Links Functionality
+        function addMeetingPrompt() {
+            const title = prompt("Meeting Name (e.g., Science Period 3 Zoom, Weekly Marketing Sync):");
+            if (!title) return;
+            let url = prompt("Paste video meeting URL (Zoom, Google Meet, Teams, etc.):");
+            if (!url) return;
+            if (!/^https?:\/\//i.test(url)) url = "https://" + url;
+            
+            const platformChoice = prompt("Type platform name (zoom, meet, teams, or other):", "zoom").toLowerCase();
+            const platform = ["zoom", "meet", "teams"].includes(platformChoice) ? platformChoice : "other";
+            const info = prompt("Meeting notes (e.g. Passcode, ID, or time):", "Click to Join Call") || "Click to Join Call";
+
+            meetings.push({ platform, title, url, info });
+            renderMeetings();
+            saveState();
+        }
+
+        function deleteMeeting(index) {
+            if (confirm("Remove this meeting link?")) {
+                meetings.splice(index, 1);
+                renderMeetings();
+                saveState();
+            }
+        }
+
+        function renderMeetings() {
+            const container = document.getElementById('meetings-grid');
+            container.innerHTML = '';
+
+            if (meetings.length === 0) {
+                container.innerHTML = `
+                    <div class="col-span-full py-6 text-center border border-dashed border-slate-200 rounded-xl bg-slate-50 text-slate-400 text-sm">
+                        <i class="fa-solid fa-video-slash text-lg mb-1 block"></i>
+                        No meeting rooms linked yet. Click "+ Link Meeting Room" to add Zoom, Meet, or Teams.
+                    </div>
+                `;
+                return;
+            }
+
+            meetings.forEach((m, i) => {
+                let badgeColor = "bg-slate-100 text-slate-700";
+                let icon = '<i class="fa-solid fa-video"></i>';
+                let btnColor = "bg-slate-600 hover:bg-slate-700";
+
+                if (m.platform === 'zoom') {
+                    badgeColor = "bg-blue-100 text-blue-700 border-blue-200";
+                    icon = '<i class="fa-solid fa-video text-blue-600"></i>';
+                    btnColor = "bg-blue-600 hover:bg-blue-700";
+                } else if (m.platform === 'meet') {
+                    badgeColor = "bg-emerald-100 text-emerald-700 border-emerald-200";
+                    icon = '<i class="fa-solid fa-camera text-emerald-600"></i>';
+                    btnColor = "bg-emerald-600 hover:bg-emerald-700";
+                } else if (m.platform === 'teams') {
+                    badgeColor = "bg-violet-100 text-violet-700 border-violet-200";
+                    icon = '<i class="fa-solid fa-users text-violet-600"></i>';
+                    btnColor = "bg-violet-600 hover:bg-violet-700";
+                }
+
+                const div = document.createElement('div');
+                div.className = "bg-slate-50 border border-slate-200/80 rounded-xl p-3 flex flex-col justify-between hover:border-indigo-200 hover:shadow-sm transition-all";
+                div.innerHTML = `
+                    <div class="flex items-start justify-between mb-2">
+                        <div class="flex items-center gap-2">
+                            <span class="w-7 h-7 flex items-center justify-center rounded-lg ${badgeColor} text-xs">${icon}</span>
+                            <span class="text-[10px] uppercase font-bold tracking-wider text-slate-500">${m.platform}</span>
+                        </div>
+                        <button onclick="deleteMeeting(${i})" class="text-slate-400 hover:text-red-500 p-0.5"><i class="fa-solid fa-xmark text-xs"></i></button>
+                    </div>
+                    <h3 class="font-semibold text-slate-800 text-sm truncate mb-0.5">${m.title}</h3>
+                    <p class="text-xs text-slate-500 truncate mb-2.5">${m.info}</p>
+                    <a href="${m.url}" target="_blank" class="w-full text-center ${btnColor} text-white text-xs font-semibold py-1.5 px-3 rounded-lg flex items-center justify-center gap-1.5 transition-all shadow-sm">
+                        <i class="fa-solid fa-arrow-up-right-from-square"></i> Join Meeting
+                    </a>
+                `;
+                container.appendChild(div);
+            });
+        }
+
         // Agenda Editing
         function addAgendaItem() {
             const label = prompt("Segment Name (e.g., Group Discussion, QA):");
@@ -490,6 +597,7 @@
         // Render Functions
         function renderAll() {
             renderAgenda();
+            renderMeetings();
             renderTasks();
             renderResources();
         }
@@ -606,10 +714,11 @@
                 agenda,
                 tasks,
                 resources,
+                meetings,
                 notes: document.getElementById('session-notes').value,
                 roster: document.getElementById('roster-input').value
             };
-            localStorage.setItem('omnidesk_data', JSON.stringify(data));
+            localStorage.setItem('omnidesk_data_v2', JSON.stringify(data));
         }
 
         // Summary Export as Text File
@@ -628,10 +737,15 @@
             });
             text += `\n`;
 
-            text += `2. PARTICIPANT ROSTER:\n`;
+            text += `2. MEETING ROOMS:\n`;
+            if (meetings.length === 0) text += `   No meeting rooms linked.\n`;
+            meetings.forEach(m => text += `   - [${m.platform.toUpperCase()}] ${m.title}: ${m.url} (${m.info})\n`);
+            text += `\n`;
+
+            text += `3. PARTICIPANT ROSTER:\n`;
             text += `   ${roster || 'No roster provided.'}\n\n`;
 
-            text += `3. ACTION BOARD / TASKS:\n`;
+            text += `4. ACTION BOARD / TASKS:\n`;
             const todo = tasks.filter(t => t.status === 'todo');
             const progress = tasks.filter(t => t.status === 'progress');
             const comp = tasks.filter(t => t.status === 'completed');
@@ -649,12 +763,12 @@
             comp.forEach(t => text += `   - ${t.text}\n`);
             text += `\n`;
 
-            text += `4. RESOURCES & LINKS:\n`;
+            text += `5. RESOURCES & LINKS:\n`;
             if (resources.length === 0) text += `   No resources added.\n`;
             resources.forEach(r => text += `   - [${r.category}] ${r.title}: ${r.url}\n`);
             text += `\n`;
 
-            text += `5. SESSION NOTES & MINUTES:\n`;
+            text += `6. SESSION NOTES & MINUTES:\n`;
             text += `--------------------------------------------------\n`;
             text += notes || "No notes recorded.";
             text += `\n--------------------------------------------------\n`;
