@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OmniDesk — Universal Classroom & Meeting Workspace</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        body { font-family: 'Inter', sans-serif; }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col">
+
+    <!-- TOP NAVIGATION -->
+    <header class="bg-white border-b border-slate-200 sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <div class="bg-indigo-600 text-white p-2.5 rounded-xl shadow-md shadow-indigo-200">
+                    <i class="fa-solid fa-desktop text-lg"></i>
+                </div>
+                <div>
+                    <h1 class="text-xl font-bold tracking-tight text-slate-900">OmniDesk</h1>
+                    <p class="text-xs text-slate-500 font-medium">Universal Workspace for Schools & Offices</p>
+                </div>
+            </div>
+            
+            <!-- Quick Session Toggle -->
+            <div class="flex items-center gap-4">
+                <div class="flex items-center bg-slate-100 p-1 rounded-lg text-sm border border-slate-200">
+                    <button id="mode-school-btn" onclick="setPreset('school')" class="px-3 py-1.5 rounded-md font-medium text-indigo-700 bg-white shadow-sm transition-all">
+                        <i class="fa-solid fa-graduation-cap mr-1.5"></i>School Mode
+                    </button>
+                    <button id="mode-office-btn" onclick="setPreset('office')" class="px-3 py-1.5 rounded-md font-medium text-slate-600 hover:text-slate-900 transition-all">
+                        <i class="fa-solid fa-briefcase mr-1.5"></i>Office Mode
+                    </button>
+                </div>
+
+                <button onclick="exportSession()" class="flex items-center gap-2 bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-2 rounded-lg text-sm font-semibold shadow-sm transition-all">
+                    <i class="fa-solid fa-download"></i>
+                    <span>Export Summary</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- MAIN CONTENT GRID -->
+    <main class="flex-1 max-w-7xl w-full mx-auto p-4 sm:p-6 lg:p-8 grid grid-cols-1 lg:grid-cols-12 gap-6">
+        
+        <!-- LEFT COLUMN: Agenda, Timer, & Picker (4 cols) -->
+        <div class="lg:col-span-4 flex flex-col gap-6">
+            
+            <!-- SESSION TIMER & AGENDA -->
+            <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex flex-col gap-4">
+                <div class="flex items-center justify-between">
+                    <h2 class="font-bold text-slate-900 flex items-center gap-2">
+                        <i class="fa-solid fa-hourglass-half text-indigo-600"></i>
+                        Session Timer
+                    </h2>
+                    <span id="current-phase-badge" class="text-xs font-semibold px-2.5 py-1 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-100">
+                        Class / Meeting Active
+                    </span>
+                </div>
+
+                <!-- Big Timer Display -->
+                <div class="bg-slate-50 rounded-xl p-4 text-center border border-slate-100 relative overflow-hidden">
+                    <div id="timer-display" class="text-4xl font-extrabold tracking-wider text-slate-800 tabular-nums">25:00</div>
+                    <div id="timer-label" class="text-xs text-slate-500 mt-1 font-medium">Segment: Presentation / Lecture</div>
+                    
+                    <div class="flex justify-center gap-2 mt-4">
+                        <button onclick="toggleTimer()" id="play-pause-btn" class="bg-indigo-600 hover:bg-indigo-700 text-white w-10 h-10 rounded-full flex items-center justify-center shadow-md transition-all">
+                            <i id="play-icon" class="fa-solid fa-play text-sm"></i>
+                        </button>
+                        <button onclick="resetTimer()" class="bg-white hover:bg-slate-100 text-slate-600 border border-slate-200 w-10 h-10 rounded-full flex items-center justify-center transition-all">
+                            <i class="fa-solid fa-rotate-right text-sm"></i>
+                        </button>
+                        <button onclick="adjustTimer(60)" class="bg-white hover:bg-slate-100 text-slate-600 border border-slate-200 px-3 h-10 rounded-full text-xs font-medium transition-all">
+                            +1m
+                        </button>
+                        <button onclick="adjustTimer(-60)" class="bg-white hover:bg-slate-100 text-slate-600 border border-slate-200 px-3 h-10 rounded-full text-xs font-medium transition-all">
+                            -1m
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Interactive Agenda -->
+                <div>
+                    <div class="flex items-center justify-between mb-2">
+                        <label class="text-xs font-bold uppercase tracking-wider text-slate-400">Session Timeline</label>
+                        <button onclick="addAgendaItem()" class="text-xs text-indigo-600 hover:text-indigo-700 font-semibold">+ Add Segment</button>
+                    </div>
+                    <div id="agenda-list" class="space-y-2 max-h-56 overflow-y-auto pr-1">
+                        <!-- Agenda items dynamically inserted here -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- RANDOM PARTICIPANT / STUDENT PICKER -->
+            <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex flex-col gap-4">
+                <div class="flex items-center justify-between">
+                    <h2 class="font-bold text-slate-900 flex items-center gap-2">
+                        <i class="fa-solid fa-shuffle text-indigo-600"></i>
+                        <span id="picker-title">Participant Picker</span>
+                    </h2>
+                    <span class="text-xs text-slate-400 font-medium">Turn-taking / Cold Call</span>
+                </div>
+
+                <div class="bg-indigo-50 rounded-xl p-5 text-center border border-indigo-100 relative overflow-hidden">
+                    <div id="picked-name" class="text-lg font-bold text-indigo-950 min-h-[2.5rem] flex items-center justify-center">
+                        Ready to pick...
+                    </div>
+                    <button onclick="pickRandom()" class="mt-3 w-full bg-indigo-600 hover:bg-indigo-700 text-white py-2 rounded-lg font-semibold text-sm shadow-sm transition-all">
+                        <i class="fa-solid fa-dice mr-1.5"></i>Draw a Name
+                    </button>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-1.5">Roster (Comma separated)</label>
+                    <textarea id="roster-input" rows="2" class="w-full text-xs bg-slate-50 border border-slate-200 rounded-lg p-2 focus:ring-1 focus:ring-indigo-500 focus:border-indigo-500 outline-none" placeholder="Alex, Ben, Clara, Daniel, Emily..."></textarea>
+                </div>
+            </div>
+        </div>
+
+        <!-- CENTER & RIGHT: Task Board & Instant Notes & Links (8 cols) -->
+        <div class="lg:col-span-8 flex flex-col gap-6">
+            
+            <!-- TASK / ACTION ITEMS BOARD -->
+            <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex flex-col gap-4">
+                <div class="flex items-center justify-between">
+                    <h2 class="font-bold text-slate-900 flex items-center gap-2">
+                        <i class="fa-solid fa-list-check text-indigo-600"></i>
+                        Action Board / Tasks
+                    </h2>
+                    <div class="flex gap-2">
+                        <input id="new-task-input" type="text" placeholder="Add task or action item..." class="text-sm bg-slate-50 border border-slate-200 rounded-lg px-3 py-1.5 focus:ring-1 focus:ring-indigo-500 focus:border-indigo-500 outline-none w-48 sm:w-64">
+                        <button onclick="addTask()" class="bg-indigo-600 hover:bg-indigo-700 text-white px-3 py-1.5 rounded-lg text-sm font-semibold transition-all">
+                            <i class="fa-solid fa-plus"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+                    <!-- Column 1: Pending -->
+                    <div class="bg-slate-50 p-3 rounded-xl border border-slate-200/60">
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="text-xs font-bold uppercase tracking-wider text-slate-500">To Do</span>
+                            <span id="todo-count" class="text-xs bg-slate-200 text-slate-600 px-2 py-0.5 rounded-full font-semibold">0</span>
+                        </div>
+                        <div id="col-todo" class="space-y-2 min-h-[140px]"></div>
+                    </div>
+
+                    <!-- Column 2: In Progress -->
+                    <div class="bg-amber-50/50 p-3 rounded-xl border border-amber-200/40">
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="text-xs font-bold uppercase tracking-wider text-amber-700">In Progress</span>
+                            <span id="progress-count" class="text-xs bg-amber-100 text-amber-700 px-2 py-0.5 rounded-full font-semibold">0</span>
+                        </div>
+                        <div id="col-progress" class="space-y-2 min-h-[140px]"></div>
+                    </div>
+
+                    <!-- Column 3: Completed -->
+                    <div class="bg-emerald-50/40 p-3 rounded-xl border border-emerald-200/40">
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="text-xs font-bold uppercase tracking-wider text-emerald-700">Completed</span>
+                            <span id="completed-count" class="text-xs bg-emerald-100 text-emerald-700 px-2 py-0.5 rounded-full font-semibold">0</span>
+                        </div>
+                        <div id="col-completed" class="space-y-2 min-h-[140px]"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- NOTES & RESOURCE LINKS ROW -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                
+                <!-- INSTANT SCRATCHPAD / NOTES -->
+                <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex flex-col gap-3">
+                    <div class="flex items-center justify-between">
+                        <h2 class="font-bold text-slate-900 flex items-center gap-2">
+                            <i class="fa-solid fa-pen-to-square text-indigo-600"></i>
+                            Session Notes & Minutes
+                        </h2>
+                        <span class="text-xs text-slate-400 font-medium italic" id="autosave-indicator">Saved locally</span>
+                    </div>
+                    <textarea id="session-notes" oninput="saveNotes()" class="flex-1 w-full min-h-[220px] text-sm bg-slate-50 border border-slate-200 rounded-xl p-3.5 focus:ring-1 focus:ring-indigo-500 focus:border-indigo-500 outline-none resize-none leading-relaxed" placeholder="Type key decisions, lesson notes, student questions, or meeting minutes here..."></textarea>
+                </div>
+
+                <!-- QUICK RESOURCES & LINKS -->
+                <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex flex-col gap-3">
+                    <div class="flex items-center justify-between">
+                        <h2 class="font-bold text-slate-900 flex items-center gap-2">
+                            <i class="fa-solid fa-link text-indigo-600"></i>
+                            Quick Links & Materials
+                        </h2>
+                        <button onclick="addResourcePrompt()" class="text-xs text-indigo-600 hover:text-indigo-700 font-semibold">+ Add Link</button>
+                    </div>
+
+                    <div id="resources-list" class="space-y-2.5 flex-1 min-h-[220px] overflow-y-auto">
+                        <!-- Resource items -->
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="bg-white border-t border-slate-200 mt-auto py-4">
+        <div class="max-w-7xl mx-auto px-4 text-center text-xs text-slate-400 flex flex-col sm:flex-row items-center justify-between gap-2">
+            <div>OmniDesk — Universal productivity tool for classrooms, study sessions, and business meetings.</div>
+            <div>All data auto-saves securely in your browser.</div>
+        </div>
+    </footer>
+
+    <!-- LOGIC SCRIPT -->
+    <script>
+        // Preset Data
+        const PRESETS = {
+            school: {
+                title: "Classroom Session",
+                pickerTitle: "Student Picker",
+                roster: "Emily Chen, Marcus Vance, Mateo Rodriguez, Sophia Alwi, David Kim, Maya Lin, Jordan Brooks, Sarah Miller, Chloe Dupont, Tariq Ahmed",
+                agenda: [
+                    { time: 5, label: "Warm-up / Attendance", active: true },
+                    { time: 15, label: "Main Topic Presentation", active: false },
+                    { time: 10, label: "Interactive Group Activity", active: false },
+                    { time: 5, label: "Q&A & Wrap-up", active: false }
+                ],
+                tasks: [
+                    { id: 1, text: "Review chapter 4 homework", status: "todo" },
+                    { id: 2, text: "Group discussion on key themes", status: "progress" },
+                    { id: 3, text: "Collect sign-in sheet", status: "completed" }
+                ],
+                resources: [
+                    { title: "Course Syllabus & Schedule", url: "https://docs.google.com", category: "Reference" },
+                    { title: "Slides: Introduction to Geometry", url: "https://slides.google.com", category: "Slides" },
+                    { title: "Quiz Assignment Link", url: "https://forms.google.com", category: "Homework" }
+                ],
+                notes: "CLASSROOM NOTES:\n- Announcements: Assignment 2 due Friday midnight.\n- Concept breakdown: Visual overview of theorem proofs.\n- Group exercise: breakout into pairs for 5 minutes.\n- Muddiest point: clarify variable dependencies before dismissal."
+            },
+            office: {
+                title: "Team Sync / Meeting",
+                pickerTitle: "Speaker Picker",
+                roster: "Sarah (Product), James (Dev), Elena (Design), Kenji (Marketing), Priya (Operations), Michael (QA)",
+                agenda: [
+                    { time: 5, label: "Icebreaker & Status Check-in", active: true },
+                    { time: 15, label: "Project Milestone Review", active: false },
+                    { time: 10, label: "Blockers & Action Items", active: false },
+                    { time: 5, label: "Next Steps & Deadlines", active: false }
+                ],
+                tasks: [
+                    { id: 1, text: "Finalize Q3 release scope", status: "todo" },
+                    { id: 2, text: "Update product roadmap slide", status: "progress" },
+                    { id: 3, text: "Approve budget proposal", status: "completed" }
+                ],
+                resources: [
+                    { title: "Project Board (Jira/Trello)", url: "https://trello.com", category: "Workboard" },
+                    { title: "Q3 Strategy Presentation", url: "https://slides.google.com", category: "Deck" },
+                    { title: "Team Shared Drive", url: "https://drive.google.com", category: "Assets" }
+                ],
+                notes: "MEETING MINUTES:\n- Present: Product, Dev, Design, Marketing, Ops.\n- Q2 Review: KPI targets met at 104%.\n- Major milestone: beta release scheduled for next Tuesday.\n- Action item: James to sync with DevOps on deployment pipeline.\n- Next meeting: Thursday at 10:00 AM."
+            }
+        };
+
+        let currentPreset = 'school';
+        let timerSeconds = 25 * 60;
+        let timerInterval = null;
+        let isTimerRunning = false;
+        let agenda = [];
+        let tasks = [];
+        let resources = [];
+
+        // Initialization
+        window.onload = function() {
+            // Load saved or use school preset
+            const savedData = localStorage.getItem('omnidesk_data');
+            if (savedData) {
+                const data = JSON.parse(savedData);
+                currentPreset = data.currentPreset || 'school';
+                agenda = data.agenda;
+                tasks = data.tasks;
+                resources = data.resources;
+                document.getElementById('session-notes').value = data.notes || "";
+                document.getElementById('roster-input').value = data.roster || "";
+                updateModeButtons();
+            } else {
+                setPreset('school');
+            }
+            renderAll();
+        };
+
+        function setPreset(mode) {
+            currentPreset = mode;
+            const data = PRESETS[mode];
+            agenda = JSON.parse(JSON.stringify(data.agenda));
+            tasks = JSON.parse(JSON.stringify(data.tasks));
+            resources = JSON.parse(JSON.stringify(data.resources));
+            document.getElementById('session-notes').value = data.notes;
+            document.getElementById('roster-input').value = data.roster;
+            
+            // Set timer to first item duration
+            if (agenda.length > 0) {
+                timerSeconds = agenda[0].time * 60;
+                document.getElementById('timer-label').innerText = `Segment: ${agenda[0].label}`;
+            } else {
+                timerSeconds = 25 * 60;
+                document.getElementById('timer-label').innerText = "General Session";
+            }
+            updateTimerDisplay();
+            updateModeButtons();
+            saveState();
+            renderAll();
+        }
+
+        function updateModeButtons() {
+            const schoolBtn = document.getElementById('mode-school-btn');
+            const officeBtn = document.getElementById('mode-office-btn');
+            const pickerTitle = document.getElementById('picker-title');
+
+            if (currentPreset === 'school') {
+                schoolBtn.className = "px-3 py-1.5 rounded-md font-medium text-indigo-700 bg-white shadow-sm transition-all";
+                officeBtn.className = "px-3 py-1.5 rounded-md font-medium text-slate-600 hover:text-slate-900 transition-all";
+                pickerTitle.innerText = "Student Picker";
+            } else {
+                officeBtn.className = "px-3 py-1.5 rounded-md font-medium text-indigo-700 bg-white shadow-sm transition-all";
+                schoolBtn.className = "px-3 py-1.5 rounded-md font-medium text-slate-600 hover:text-slate-900 transition-all";
+                pickerTitle.innerText = "Speaker Picker";
+            }
+        }
+
+        // Timer Mechanics
+        function updateTimerDisplay() {
+            const m = Math.floor(timerSeconds / 60).toString().padStart(2, '0');
+            const s = (timerSeconds % 60).toString().padStart(2, '0');
+            document.getElementById('timer-display').innerText = `${m}:${s}`;
+        }
+
+        function toggleTimer() {
+            const btn = document.getElementById('play-pause-btn');
+            const icon = document.getElementById('play-icon');
+            if (isTimerRunning) {
+                clearInterval(timerInterval);
+                isTimerRunning = false;
+                icon.className = "fa-solid fa-play text-sm";
+                btn.className = "bg-indigo-600 hover:bg-indigo-700 text-white w-10 h-10 rounded-full flex items-center justify-center shadow-md transition-all";
+            } else {
+                timerInterval = setInterval(() => {
+                    if (timerSeconds > 0) {
+                        timerSeconds--;
+                        updateTimerDisplay();
+                    } else {
+                        clearInterval(timerInterval);
+                        isTimerRunning = false;
+                        icon.className = "fa-solid fa-play text-sm";
+                        alert("Time's up for this session segment!");
+                    }
+                }, 1000);
+                isTimerRunning = true;
+                icon.className = "fa-solid fa-pause text-sm";
+                btn.className = "bg-amber-500 hover:bg-amber-600 text-white w-10 h-10 rounded-full flex items-center justify-center shadow-md transition-all";
+            }
+        }
+
+        function resetTimer() {
+            if (isTimerRunning) toggleTimer();
+            const activeAgenda = agenda.find(a => a.active);
+            timerSeconds = activeAgenda ? activeAgenda.time * 60 : 25 * 60;
+            updateTimerDisplay();
+        }
+
+        function adjustTimer(amount) {
+            timerSeconds = Math.max(0, timerSeconds + amount);
+            updateTimerDisplay();
+        }
+
+        function selectAgendaItem(index) {
+            agenda.forEach((a, i) => a.active = (i === index));
+            timerSeconds = agenda[index].time * 60;
+            document.getElementById('timer-label').innerText = `Segment: ${agenda[index].label}`;
+            updateTimerDisplay();
+            renderAgenda();
+            saveState();
+        }
+
+        // Random Picker
+        function pickRandom() {
+            const rosterText = document.getElementById('roster-input').value;
+            const names = rosterText.split(',').map(n => n.trim()).filter(n => n.length > 0);
+            const display = document.getElementById('picked-name');
+
+            if (names.length === 0) {
+                display.innerText = "Add names to the roster first!";
+                return;
+            }
+
+            display.classList.add('animate-pulse');
+            display.innerText = "Picking...";
+
+            let count = 0;
+            const cycle = setInterval(() => {
+                const randomName = names[Math.floor(Math.random() * names.length)];
+                display.innerText = randomName;
+                count++;
+                if (count > 10) {
+                    clearInterval(cycle);
+                    const finalName = names[Math.floor(Math.random() * names.length)];
+                    display.innerHTML = `<span class="text-indigo-600"><i class="fa-solid fa-star mr-1.5 animate-bounce"></i>${finalName}</span>`;
+                    display.classList.remove('animate-pulse');
+                }
+            }, 80);
+        }
+
+        // Action Board
+        function addTask() {
+            const input = document.getElementById('new-task-input');
+            const text = input.value.trim();
+            if (!text) return;
+
+            tasks.push({
+                id: Date.now(),
+                text: text,
+                status: 'todo'
+            });
+
+            input.value = '';
+            renderTasks();
+            saveState();
+        }
+
+        function moveTask(id, nextStatus) {
+            const task = tasks.find(t => t.id === id);
+            if (task) {
+                task.status = nextStatus;
+                renderTasks();
+                saveState();
+            }
+        }
+
+        function deleteTask(id) {
+            tasks = tasks.filter(t => t.id !== id);
+            renderTasks();
+            saveState();
+        }
+
+        // Quick Links / Resources
+        function addResourcePrompt() {
+            const title = prompt("Enter link title / resource name:");
+            if (!title) return;
+            let url = prompt("Enter URL (e.g., https://google.com):");
+            if (!url) return;
+            if (!/^https?:\/\//i.test(url)) url = "https://" + url;
+            const category = prompt("Enter category (e.g., Slides, Docs, Assignment, Link):", "Link") || "Link";
+
+            resources.push({ title, url, category });
+            renderResources();
+            saveState();
+        }
+
+        function deleteResource(index) {
+            resources.splice(index, 1);
+            renderResources();
+            saveState();
+        }
+
+        // Agenda Editing
+        function addAgendaItem() {
+            const label = prompt("Segment Name (e.g., Group Discussion, QA):");
+            if (!label) return;
+            const minutes = parseInt(prompt("Duration in minutes:", "10"), 10) || 10;
+
+            agenda.push({
+                time: minutes,
+                label: label,
+                active: agenda.length === 0
+            });
+            renderAgenda();
+            saveState();
+        }
+
+        function deleteAgendaItem(index) {
+            agenda.splice(index, 1);
+            renderAgenda();
+            saveState();
+        }
+
+        // Render Functions
+        function renderAll() {
+            renderAgenda();
+            renderTasks();
+            renderResources();
+        }
+
+        function renderAgenda() {
+            const list = document.getElementById('agenda-list');
+            list.innerHTML = '';
+            agenda.forEach((item, i) => {
+                const div = document.createElement('div');
+                div.className = `flex items-center justify-between p-2.5 rounded-xl border text-sm transition-all cursor-pointer ${
+                    item.active 
+                    ? 'bg-indigo-50 border-indigo-200 text-indigo-950 font-semibold shadow-sm' 
+                    : 'bg-slate-50 hover:bg-slate-100 border-slate-200/60 text-slate-700'
+                }`;
+                div.onclick = () => selectAgendaItem(i);
+                div.innerHTML = `
+                    <div class="flex items-center gap-2">
+                        <span class="w-5 h-5 flex items-center justify-center rounded-full text-xs ${item.active ? 'bg-indigo-600 text-white' : 'bg-slate-200 text-slate-600'}">${i+1}</span>
+                        <span>${item.label}</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <span class="text-xs px-2 py-0.5 rounded bg-white border border-slate-200 font-medium">${item.time} min</span>
+                        <button onclick="event.stopPropagation(); deleteAgendaItem(${i});" class="text-slate-400 hover:text-red-500 p-1"><i class="fa-solid fa-trash-can text-xs"></i></button>
+                    </div>
+                `;
+                list.appendChild(div);
+            });
+        }
+
+        function renderTasks() {
+            const colTodo = document.getElementById('col-todo');
+            const colProgress = document.getElementById('col-progress');
+            const colCompleted = document.getElementById('col-completed');
+
+            colTodo.innerHTML = '';
+            colProgress.innerHTML = '';
+            colCompleted.innerHTML = '';
+
+            let cTodo = 0, cProgress = 0, cComp = 0;
+
+            tasks.forEach(task => {
+                const div = document.createElement('div');
+                div.className = "bg-white p-2.5 rounded-lg border border-slate-200 shadow-sm text-xs flex flex-col gap-1.5 hover:border-slate-300 transition-all";
+                
+                let controls = '';
+                if (task.status === 'todo') {
+                    cTodo++;
+                    controls = `
+                        <button onclick="moveTask(${task.id}, 'progress')" class="text-amber-600 hover:text-amber-700 font-medium">Start →</button>
+                    `;
+                } else if (task.status === 'progress') {
+                    cProgress++;
+                    controls = `
+                        <button onclick="moveTask(${task.id}, 'todo')" class="text-slate-500 hover:text-slate-600">← Back</button>
+                        <button onclick="moveTask(${task.id}, 'completed')" class="text-emerald-600 hover:text-emerald-700 font-medium">Finish ✓</button>
+                    `;
+                } else {
+                    cComp++;
+                    controls = `
+                        <button onclick="moveTask(${task.id}, 'progress')" class="text-slate-500 hover:text-slate-600">Reopen</button>
+                    `;
+                }
+
+                div.innerHTML = `
+                    <div class="flex justify-between items-start gap-1">
+                        <p class="font-medium text-slate-800 break-words ${task.status === 'completed' ? 'line-through text-slate-400' : ''}">${task.text}</p>
+                        <button onclick="deleteTask(${task.id})" class="text-slate-400 hover:text-red-500 p-0.5"><i class="fa-solid fa-xmark"></i></button>
+                    </div>
+                    <div class="flex justify-end gap-2 border-t border-slate-100 pt-1.5 text-[10px]">
+                        ${controls}
+                    </div>
+                `;
+
+                if (task.status === 'todo') colTodo.appendChild(div);
+                else if (task.status === 'progress') colProgress.appendChild(div);
+                else colCompleted.appendChild(div);
+            });
+
+            document.getElementById('todo-count').innerText = cTodo;
+            document.getElementById('progress-count').innerText = cProgress;
+            document.getElementById('completed-count').innerText = cComp;
+        }
+
+        function renderResources() {
+            const list = document.getElementById('resources-list');
+            list.innerHTML = '';
+            resources.forEach((res, i) => {
+                const div = document.createElement('div');
+                div.className = "flex items-center justify-between p-2.5 rounded-xl border border-slate-200/80 bg-slate-50 hover:bg-slate-100 transition-all text-sm";
+                div.innerHTML = `
+                    <div class="flex items-center gap-2 overflow-hidden mr-2">
+                        <span class="text-[10px] uppercase font-bold tracking-wider px-2 py-0.5 rounded bg-indigo-100 text-indigo-700">${res.category}</span>
+                        <a href="${res.url}" target="_blank" class="font-medium text-slate-700 hover:text-indigo-600 truncate underline decoration-dotted">${res.title}</a>
+                    </div>
+                    <button onclick="deleteResource(${i})" class="text-slate-400 hover:text-red-500 p-1 flex-shrink-0"><i class="fa-solid fa-trash-can text-xs"></i></button>
+                `;
+                list.appendChild(div);
+            });
+        }
+
+        // Persistence
+        function saveNotes() {
+            const indicator = document.getElementById('autosave-indicator');
+            indicator.innerText = "Saving...";
+            saveState();
+            setTimeout(() => {
+                indicator.innerText = "Saved locally";
+            }, 600);
+        }
+
+        function saveState() {
+            const data = {
+                currentPreset,
+                agenda,
+                tasks,
+                resources,
+                notes: document.getElementById('session-notes').value,
+                roster: document.getElementById('roster-input').value
+            };
+            localStorage.setItem('omnidesk_data', JSON.stringify(data));
+        }
+
+        // Summary Export as Text File
+        function exportSession() {
+            const notes = document.getElementById('session-notes').value;
+            const roster = document.getElementById('roster-input').value;
+            
+            let text = `==================================================\n`;
+            text += `OMNIDESK SESSION REPORT: ${currentPreset.toUpperCase()} MODE\n`;
+            text += `Date: ${new Date().toLocaleDateString()} ${new Date().toLocaleTimeString()}\n`;
+            text += `==================================================\n\n`;
+
+            text += `1. AGENDA TIMELINE:\n`;
+            agenda.forEach((a, i) => {
+                text += `   [${i+1}] ${a.label} (${a.time} min) ${a.active ? '-> Active Segment' : ''}\n`;
+            });
+            text += `\n`;
+
+            text += `2. PARTICIPANT ROSTER:\n`;
+            text += `   ${roster || 'No roster provided.'}\n\n`;
+
+            text += `3. ACTION BOARD / TASKS:\n`;
+            const todo = tasks.filter(t => t.status === 'todo');
+            const progress = tasks.filter(t => t.status === 'progress');
+            const comp = tasks.filter(t => t.status === 'completed');
+
+            text += `   [TO DO]:\n`;
+            if (todo.length === 0) text += `   - None\n`;
+            todo.forEach(t => text += `   - ${t.text}\n`);
+
+            text += `\n   [IN PROGRESS]:\n`;
+            if (progress.length === 0) text += `   - None\n`;
+            progress.forEach(t => text += `   - ${t.text}\n`);
+
+            text += `\n   [COMPLETED]:\n`;
+            if (comp.length === 0) text += `   - None\n`;
+            comp.forEach(t => text += `   - ${t.text}\n`);
+            text += `\n`;
+
+            text += `4. RESOURCES & LINKS:\n`;
+            if (resources.length === 0) text += `   No resources added.\n`;
+            resources.forEach(r => text += `   - [${r.category}] ${r.title}: ${r.url}\n`);
+            text += `\n`;
+
+            text += `5. SESSION NOTES & MINUTES:\n`;
+            text += `--------------------------------------------------\n`;
+            text += notes || "No notes recorded.";
+            text += `\n--------------------------------------------------\n`;
+
+            const blob = new Blob([text], { type: 'text/plain' });
+            const a = document.createElement('a');
+            a.href = URL.createObjectURL(blob);
+            a.download = `omnidesk-summary-${currentPreset}-${new Date().toISOString().slice(0,10)}.txt`;
+            a.click();
+        }
+    </script>
+</body>
+</html>
