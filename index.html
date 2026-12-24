@@ -365,38 +365,79 @@
 
             <div class="p-6 text-center bg-gradient-to-br from-indigo-950 via-slate-950 to-indigo-950 text-white">
                 <h3 class="text-2xl font-extrabold tracking-tight">Upgrade to OmniDesk Pro</h3>
-                <p class="text-xs text-indigo-200 mt-1">₱150 / month — Instant InstaPay Subscription Access</p>
+                <p class="text-xs text-indigo-200 mt-1">₱150 / month — Instant Subscription Access</p>
             </div>
 
             <div class="p-6 space-y-4 text-xs">
-                <!-- MARIBANK INSTAPAY QR BLOCK -->
-                <div class="border border-slate-800 rounded-2xl p-4 bg-slate-950/70 space-y-3.5 text-slate-300">
+                <!-- PAYMENT METHOD SELECTOR -->
+                <div class="space-y-3">
+                    <label class="block text-slate-300 font-bold text-xs uppercase tracking-wider mb-1">Select Payment Method:</label>
+                    <div class="grid grid-cols-3 gap-2">
+                        <!-- MariBank Button -->
+                        <button type="button" onclick="switchPaymentMethod('maribank')" id="btn-maribank" class="flex flex-col items-center justify-center py-2.5 px-2 rounded-xl border border-indigo-500 bg-indigo-500/10 text-white font-bold transition-all cursor-pointer">
+                            <span class="text-sm">🏦</span>
+                            <span class="text-[10px] mt-1">MariBank</span>
+                        </button>
+                        <!-- GCash Button -->
+                        <button type="button" onclick="switchPaymentMethod('gcash')" id="btn-gcash" class="flex flex-col items-center justify-center py-2.5 px-2 rounded-xl border border-slate-800 bg-slate-950 hover:bg-slate-800 text-slate-400 font-bold transition-all cursor-pointer">
+                            <span class="text-sm">📱</span>
+                            <span class="text-[10px] mt-1">GCash</span>
+                        </button>
+                        <!-- Maya Button -->
+                        <button type="button" onclick="switchPaymentMethod('maya')" id="btn-maya" class="flex flex-col items-center justify-center py-2.5 px-2 rounded-xl border border-slate-800 bg-slate-950 hover:bg-slate-800 text-slate-400 font-bold transition-all cursor-pointer">
+                            <span class="text-sm">💳</span>
+                            <span class="text-[10px] mt-1">Maya</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- DYNAMIC DIRECT PAYMENT BOX -->
+                <div id="payment-card-box" class="border border-slate-800 rounded-2xl p-4 bg-slate-950/70 space-y-3.5 text-slate-300">
                     <div class="flex items-center justify-between gap-2">
                         <div class="flex items-center gap-2">
                             <span class="w-2.5 h-2.5 rounded-full bg-orange-500 animate-pulse"></span>
-                            <div class="font-bold text-white text-sm">MariBank InstaPay (₱150.00)</div>
+                            <div id="method-title" class="font-bold text-white text-sm">MariBank InstaPay (₱150.00)</div>
                         </div>
-                        <span class="text-[10px] px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 font-semibold uppercase tracking-wider">Fast Transfer</span>
+                        <span id="method-badge" class="text-[10px] px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 font-semibold uppercase tracking-wider">Fast Transfer</span>
+                    </div>
+
+                    <!-- DIRECT ACCOUNT NUMBER BOX -->
+                    <div class="bg-slate-900/90 border border-slate-800 rounded-xl p-3 flex flex-col gap-1 text-slate-200">
+                        <div class="flex items-center justify-between">
+                            <span class="text-[10px] text-slate-400 font-bold uppercase tracking-wider">Account Details</span>
+                            <span class="text-[10px] text-indigo-400 font-semibold">Direct Payment</span>
+                        </div>
+                        <div class="flex items-center justify-between gap-2 mt-1">
+                            <div>
+                                <div id="account-label" class="text-xs text-slate-400">MariBank Account Number:</div>
+                                <div id="account-number" class="text-sm font-extrabold text-white code-font mt-0.5">1234-5678-9012</div>
+                                <div id="account-name" class="text-[10px] text-emerald-400 font-medium">Name: OmniDesk Inc.</div>
+                            </div>
+                            <button type="button" onclick="copyAccountNo()" class="bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white px-2.5 py-1.5 rounded-lg text-[10px] font-bold flex items-center gap-1 transition-all cursor-pointer">
+                                <i class="fa-regular fa-copy"></i> Copy
+                            </button>
+                        </div>
                     </div>
 
                     <div class="flex flex-col sm:flex-row items-center gap-5">
                         <div class="relative group p-1.5 bg-white rounded-2xl border border-slate-700 shrink-0">
-                            <!-- Reference to assets/maribank-qr-150.png with direct fallback -->
+                            <!-- QR Code container with fallback -->
                             <img
+                                id="payment-qr-img"
                                 src="assets/maribank-qr-150.png"
                                 onerror="this.onerror=null; this.src='maribank-qr-150.png';"
-                                alt="MariBank InstaPay QR code for OmniDesk Pro PHP 150.00 subscription"
+                                alt="QR code for payment"
                                 class="w-36 h-36 object-contain rounded-xl bg-white p-1"
                             >
                         </div>
-                        <div class="space-y-2 text-[11px] text-slate-400 leading-relaxed">
-                            <p class="flex gap-2"><span class="font-bold text-indigo-400">1.</span> Scan with GCash, Maya, or any InstaPay banking app.</p>
+                        <div class="space-y-2 text-[11px] text-slate-400 leading-relaxed w-full">
+                            <p class="flex gap-2"><span class="font-bold text-indigo-400">1.</span> <span id="step-1">Scan QR or transfer to the account above.</span></p>
                             <p class="flex gap-2"><span class="font-bold text-indigo-400">2.</span> Confirm the amount is <span class="text-white font-bold">PHP 150.00</span>.</p>
                             <p class="flex gap-2"><span class="font-bold text-indigo-400">3.</span> Send receipt screenshot and reference number for manual activation.</p>
                             
                             <div class="pt-2">
                                 <a
-                                    href="mailto:omnideskv1@gmail.com?subject=OmniDesk%20Pro%20MariBank%20QR%20Payment"
+                                    href="mailto:omnideskv1@gmail.com?subject=OmniDesk%20Pro%20Payment"
                                     class="inline-flex items-center gap-2 bg-emerald-600 hover:bg-emerald-500 text-white font-bold px-4 py-2 rounded-xl transition-all shadow-md shadow-emerald-600/20 cursor-pointer"
                                 >
                                     <i class="fa-solid fa-paper-plane"></i>
@@ -425,6 +466,79 @@
     </footer>
 
     <script>
+        const PAYMENT_METHODS = {
+            maribank: {
+                title: "MariBank InstaPay (₱150.00)",
+                badge: "Fast Transfer",
+                label: "MariBank Account Number:",
+                number: "1329-4477-311",
+                name: "Name: OmniDesk Inc.",
+                qrSrc: "assets/maribank-qr-150.png",
+                qrFallback: "maribank-qr-150.png",
+                step1: "Scan MariBank QR or transfer directly using account details above."
+            },
+            gcash: {
+                title: "GCash Direct (₱150.00)",
+                badge: "Instant GCash",
+                label: "GCash Mobile Number:",
+                number: "0938-363-8889",
+                name: "Name: ALEX R. (OmniDesk)",
+                qrSrc: "assets/gcash-qr-150.png",
+                qrFallback: "gcash-qr-150.png",
+                step1: "Scan GCash QR or send money directly to the GCash number above."
+            },
+            maya: {
+                title: "Maya Direct / Wallet (₱150.00)",
+                badge: "Maya Instant",
+                label: "Maya Number / Account:",
+                number: "0993-180-0429",
+                name: "Name: OMNIDESK INC.",
+                qrSrc: "assets/maya-qr-150.png",
+                qrFallback: "maya-qr-150.png",
+                step1: "Scan Maya QR or send money to the Maya wallet number above."
+            }
+        };
+
+        function switchPaymentMethod(methodKey) {
+            const m = PAYMENT_METHODS[methodKey];
+            if (!m) return;
+
+            // Update buttons styling
+            ['maribank', 'gcash', 'maya'].forEach(key => {
+                const btn = document.getElementById(`btn-${key}`);
+                if (key === methodKey) {
+                    btn.className = "flex flex-col items-center justify-center py-2.5 px-2 rounded-xl border border-indigo-500 bg-indigo-500/10 text-white font-bold transition-all cursor-pointer";
+                } else {
+                    btn.className = "flex flex-col items-center justify-center py-2.5 px-2 rounded-xl border border-slate-800 bg-slate-950 hover:bg-slate-800 text-slate-400 font-bold transition-all cursor-pointer";
+                }
+            });
+
+            // Update UI elements
+            document.getElementById('method-title').innerText = m.title;
+            document.getElementById('method-badge').innerText = m.badge;
+            document.getElementById('account-label').innerText = m.label;
+            document.getElementById('account-number').innerText = m.number;
+            document.getElementById('account-name').innerText = m.name;
+            document.getElementById('step-1').innerText = m.step1;
+
+            // Update QR code source with fallback mechanism
+            const img = document.getElementById('payment-qr-img');
+            img.onerror = function() {
+                this.onerror = null;
+                this.src = m.qrFallback;
+            };
+            img.src = m.qrSrc;
+        }
+
+        function copyAccountNo() {
+            const num = document.getElementById('account-number').innerText;
+            navigator.clipboard.writeText(num).then(() => {
+                alert("Account / Phone number copied to clipboard: " + num);
+            }).catch(() => {
+                alert("Failed to copy. Please manually select and copy.");
+            });
+        }
+
         const PRESETS = {
             school: {
                 pickerTitle: "Student Picker",
@@ -507,7 +621,7 @@
             } else if (type === 'chime') {
                 osc.type = 'triangle';
                 osc.frequency.setValueAtTime(659.25, audioCtx.currentTime);
-                gain.gain.setValueAtTime(0.2, audioCtx.currentTime);
+                gain.gain.setValueAtTime(0.2);
                 gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.5);
                 osc.start();
                 osc.stop(audioCtx.currentTime + 0.5);
